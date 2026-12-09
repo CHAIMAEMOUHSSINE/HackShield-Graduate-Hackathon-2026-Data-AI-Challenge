@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VeriClaim · Espace d’investigation</title>
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="mark" aria-hidden="true">V</span><div><strong>VeriClaim</strong><small>SQUAD_JWT / HACKSHIELD</small></div></div>
+    <p class="side-label">ESPACE DE TRAVAIL</p>
+    <nav aria-label="Navigation principale">
+      <button data-nav="dashboard" aria-current="page"><span aria-hidden="true">◫</span> Tableau de bord</button>
+      <button data-nav="intake"><span aria-hidden="true">＋</span> Nouveau dossier</button>
+      <button data-nav="workspace"><span aria-hidden="true">◎</span> Investigation</button>
+      <button data-nav="evaluation"><span aria-hidden="true">≋</span> Évaluation</button>
+    </nav>
+    <div class="side-foot"><i></i><div>Exécution locale<small>Données synthétiques seulement</small></div></div>
+  </aside>
+  <div class="layout">
+    <header class="top"><span>VeriClaim <b>/</b> <strong id="breadcrumb">Tableau de bord</strong></span><span class="local">● &nbsp; PROTOTYPE LOCAL</span></header>
+    <main>
+      <section id="dashboard">
+        <div class="hero">
+          <div class="eyebrow"><span></span> CONTRÔLE DES SINISTRES AUTOMOBILES</div>
+          <h1>Investigation des sinistres</h1>
+          <p>Relier les pièces, vérifier la couverture et prioriser les dossiers qui nécessitent une intervention humaine.</p>
+          <button class="primary" data-nav="intake">Ouvrir un dossier <span aria-hidden="true">↗</span></button>
+        </div>
+        <div id="metricsLive" class="cards"></div>
+        <article class="panel"><div class="panel-head"><div><div class="eyebrow">ACTIVITÉ LOCALE</div><h2>File de dossiers</h2></div>
+          <div class="toolbar">
+            <label>À partir du (UTC)<input type="date" id="filterDate"></label>
+            <label>Couverture<select id="filterDecision"><option value="">Toutes</option><option value="covered">Couvert</option><option value="not_covered">Non couvert</option><option value="undetermined">Indéterminé</option></select></label>
+            <label>Risque<select id="filterRisk"><option value="">Tous</option><option value="high">Élevé</option><option value="low">Faible</option><option value="unknown">Non évalué</option></select></label>
+            <label>Routage<select id="filter"><option value="">Tous</option><option value="automatic">Automatique</option><option value="human_review">Revue humaine</option><option value="fraud_review">Revue fraude</option></select></label>
+          </div></div>
+          <div id="jobs"></div>
+        </article>
+      </section>
+      <section id="intake" hidden>
+        <div class="section-title"><div class="eyebrow">DÉPÔT &amp; VALIDATION</div><h1>Nouveau dossier</h1><p>Sélectionnez un cas du kit ou fournissez vos propres pièces synthétiques.</p></div>
+        <div class="intake-grid">
+          <article class="panel"><div class="eyebrow">KIT SYNTHÉTIQUE</div><h2>Cas de référence</h2><p>Les cas officiels et les perturbations passent par le même moteur que les dépôts locaux.</p>
+            <label>Cas à analyser<select id="case"></select></label><button class="primary" id="runCase">Lancer l’analyse</button></article>
+          <form class="panel" id="upload"><div class="eyebrow">ANALYSE LOCALE</div><h2>Formulaire de sinistre</h2>
+            <div class="form-grid">
+              <label>Identifiant<input id="claimId" required maxlength="96" placeholder="CLM-SYN-LOCAL"></label>
+              <label>Date<input id="date" type="date" required></label>
+              <label>Événement<select id="kind"><option value="collision">Collision</option><option value="mechanical_failure">Panne mécanique</option></select></label>
+              <label>Police synthétique<select id="policy"><option>POL-SYN-AUTO-001</option><option>POL-SYN-AUTO-002</option><option>POL-SYN-AUTO-003</option><option>POL-SYN-AUTO-004</option></select></label>
+              <label>Estimation EUR<input id="amount" required type="number" min=".01" max="1000000000" step=".01"></label>
+              <label>Véhicule (facultatif)<input id="vehicle" maxlength="96"></label>
+              <label class="wide">Description<textarea id="description" required maxlength="4000" rows="3"></textarea></label>
+            </div>
+            <label id="drop" class="drop">Déposez les pièces ici ou sélectionnez-les<input type="file" id="files" multiple accept=".txt,.pdf,.jpg,.jpeg,.png,.csv,.json,.wav,.mp3,.m4a,.ogg"><small>8 Mio/pièce, 10 Mio au total. Les SVG importés sont refusés.</small></label>
+            <div id="filesList"></div>
+            <button class="primary" type="submit">Analyser les pièces</button>
+          </form>
+        </div>
+        <p id="intakeError" class="notice" role="alert" hidden></p>
+      </section>
+      <section id="workspace" hidden>
+        <div class="section-title"><div class="eyebrow">REVUE DES PREUVES</div><h1 id="workTitle">Espace d’investigation</h1><p id="workSub" aria-live="polite">Ouvrez un dossier pour commencer.</p></div>
+        <div id="progress" class="steps" aria-label="Étapes de traitement"></div>
+        <div id="result"></div>
+      </section>
+      <section id="evaluation" hidden>
+        <div class="section-title"><div class="eyebrow">VALIDATION &amp; LIMITES</div><h1>Évaluation reproductible</h1><p>Résultats du banc local, distincts de l’activité du portail.</p></div>
+        <div id="bench"></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
