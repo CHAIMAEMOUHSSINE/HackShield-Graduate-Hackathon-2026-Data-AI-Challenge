@@ -2,6 +2,12 @@
 .env.*
 !.env.example
 __pycache__/
+.venv/
+models-local/
+*.pt
+*.pth
+data/vehide/*
+!data/vehide/README.md
 .pytest_cache/
 .next/
 node_modules/
@@ -11,3 +17,6 @@ participants-github.csv
 invite-results-*.csv
 HackShield-2026-Data-AI-participants.xlsx
 participants-email-list*.txt
+results/reviews.jsonl
+.env
+__pycache__/
