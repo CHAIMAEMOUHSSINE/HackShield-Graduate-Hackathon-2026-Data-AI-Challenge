@@ -1,0 +1,11 @@
+# Optional; the official synthetic flow uses only CPython 3.12 standard library.
+easyocr==1.7.2
+faster-whisper==1.2.1
+ctranslate2==4.6.0
+av==19.0.2
+setuptools==80.9.0
+ultralytics==8.3.0
+pypdf==6.21.4
+pypdfium2==4.30.0
+Pillow==10.4.0
+opencv-python==4.11.0.86
