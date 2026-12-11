@@ -2,7 +2,7 @@
 
 Before the demo: run `py -3.12 -m unittest discover -s tests -v`, `py -3.12 run.py` and `py -3.12 ablate.py`. Launch `py -3.12 ui.py`, then open `http://127.0.0.1:8000`. Leave the neural adapters optional; the four official cases do not need models, internet or credentials. The [evaluation report](results/submission/evaluation.json) is available separately from the dashboard.
 
-La [vidéo de démonstration](docs/DEMO_VERICLAIM.mp4) est sans piste audio et se lit aussi depuis
+La [vidéo de démonstration](docs/DEMO_VERICLAIM.mp4) enregistre la navigation réelle dans le prototype. Elle utilise des illustrations synthétiques et des instructions à l’écran, sans piste audio. Elle se lit aussi depuis
 `http://127.0.0.1:8000/demo`. Pour la version interactive, exécuter `py -3.12 -S prepare_demo.py`
 et ouvrir `http://127.0.0.1:8000/jury`. Les six dossiers créés sont synthétiques et ne demandent
 aucun modèle ni audio. Si le port est occupé, passer `--port 8001` à `ui.py` et adapter les liens.
