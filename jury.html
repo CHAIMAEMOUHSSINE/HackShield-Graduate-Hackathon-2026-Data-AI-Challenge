@@ -14,21 +14,21 @@
 </nav>
 <main>
   <section id="triage" class="dark">
-    <div class="overline">01 · 00:00–00:40</div>
+    <div class="overline">01 · 00:00–00:30</div>
     <h1>Accélérer le tri.<br>Préserver le jugement humain.</h1>
     <p>Un prototype local pour examiner les sinistres automobiles, justifier les recommandations et transmettre les dossiers ambigus.</p>
     <div class="cards"><div><b>Couverture</b><span>Selon la police</span></div><div><b>Complétude</b><span>Selon les pièces</span></div><div><b>Risque</b><span>Selon les écarts vérifiés</span></div></div>
   </section>
   <section id="preuve">
-    <div class="overline">02 · 00:40–01:35</div>
+    <div class="overline">02 · 00:30–01:15</div>
     <h2>De la pièce à la preuve</h2>
-    <div class="cards route"><div><b>1. Pièces</b><span>Formulaire, devis, image, audio</span></div>
+    <div class="cards route"><div><b>1. Pièces</b><span>Formulaire, devis et image dans la démo</span></div>
       <div><b>2. EvidenceStore</b><span>Provenance, extraits, états et identifiants</span></div>
       <div><b>3. Arbitre aveugle</b><span>Règles déterministes, sans accès aux pièces</span></div></div>
     <p>Vérifier dans l’interface la citation d’origine, puis montrer la trace de la recommandation.</p>
   </section>
   <section id="couvert">
-    <div class="overline">03 · 01:35–02:35</div>
+    <div class="overline">03 · 01:15–02:10</div>
     <h2>Cas couvert : une décision vérifiable</h2>
     <div class="hero-number">1 550&nbsp;€ <span>montant proposé, sans exécution de paiement</span></div>
     <div class="cards"><div><b>1 850&nbsp;€</b><span>Devis retenu et estimation déclarée</span></div>
@@ -37,21 +37,21 @@
     <p><a href="/?dossier=demo-02">Ouvrir le dossier conservé</a> · sinon lancer CLM-SYN-001 depuis « Nouveau dossier ».</p>
   </section>
   <section id="doute">
-    <div class="overline">04 · 02:35–04:20</div>
+    <div class="overline">04 · 02:10–03:15</div>
     <h2>Une alerte n’est pas une accusation</h2>
     <div class="cards"><div><b>70 / 100</b><span>Devis antérieur et montant déclaré trop élevé : revue fraude, aucun paiement</span></div>
       <div><b>Non évalué</b><span>Devis manquant : revue humaine, aucun montant inventé</span></div></div>
     <p><a href="/?dossier=demo-01">Deux incohérences</a> · <a href="/?dossier=demo-03">Dossier incomplet</a>. Sans archive locale, utiliser CLM-SYN-003 puis CLM-SYN-002.</p>
   </section>
   <section id="mesures">
-    <div class="overline">05 · 04:20–05:10</div>
+    <div class="overline">05 · 03:15–04:10</div>
     <h2>Ce que nous avons vérifié</h2>
     <div class="cards"><div><b>4 / 4</b><span>Cas officiels visibles</span></div><div><b>7 / 7</b><span>Perturbations de développement</span></div>
       <div><b>0 / 1</b><span>Recommandation de paiement incorrecte</span></div></div>
     <p>Régression synthétique, pas un test indépendant. OCR, YOLOv8 COCO et Whisper ont été exercés à part, sans prétendre mesurer leur précision générale.</p>
   </section>
   <section id="limites" class="dark">
-    <div class="overline">06 · 05:10–06:00</div>
+    <div class="overline">06 · 04:10–05:00</div>
     <h2>Décider avec des limites explicites</h2>
     <div class="cards"><div><b>Coût API</b><span>Aucun en exécution locale ; temps humain et infrastructure non chiffrés</span></div>
       <div><b>Pas de production</b><span>Pas de données client, de preuve de fraude ni d’authentification multi-utilisateur</span></div>

@@ -3,6 +3,7 @@ import argparse
 import base64
 import binascii
 import json
+import re
 import secrets
 import tempfile
 import time
@@ -22,7 +23,8 @@ ROOT = Path(__file__).resolve().parent
 CASES = {name: claim for _, name, claim, _ in scenarios()}
 PAGES = {"/": ("ui_page.html", "text/html"), "/app.js": ("ui_app.js", "text/javascript"),
          "/app.css": ("ui_app.css", "text/css"), "/jury": ("jury.html", "text/html"),
-         "/jury.css": ("jury.css", "text/css")}
+         "/jury.css": ("jury.css", "text/css"), "/demo": ("demo.html", "text/html")}
+DEMO_VIDEO = ROOT / "docs" / "DEMO_VERICLAIM.mp4"
 SVG = {"/fixtures/" + p.name: p for p in ASSETS if p.suffix == ".svg"}
 MAX_REQUEST = 14 * 1024 * 1024
 MAX_UPLOAD = 10 * 1024 * 1024
@@ -129,16 +131,19 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *_):
         pass  # No paths, identifiers or evidence in access logs.
 
-    def reply(self, body, code=200, kind="application/json"):
+    def reply(self, body, code=200, kind="application/json", extra_headers=None):
         data = body if isinstance(body, bytes) else json.dumps(body, ensure_ascii=False, allow_nan=False).encode()
         self.send_response(code)
-        self.send_header("Content-Type", kind + "; charset=utf-8")
+        encoding = "; charset=utf-8" if kind.startswith("text/") or kind == "application/json" else ""
+        self.send_header("Content-Type", kind + encoding)
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; "
                          "img-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'")
+        for key, value in (extra_headers or {}).items():
+            self.send_header(key, value)
         self.end_headers()
         try:
             self.wfile.write(data)
@@ -148,10 +153,32 @@ class Handler(BaseHTTPRequestHandler):
     def host_ok(self):
         return self.headers.get("Host") == f"127.0.0.1:{self.server.server_port}"
 
+    def serve_demo_video(self):
+        try:
+            data = DEMO_VIDEO.read_bytes()
+        except OSError:
+            return self.reply({"error": "Vidéo de démonstration indisponible."}, 404)
+        headers = {"Accept-Ranges": "bytes"}
+        request = self.headers.get("Range")
+        if not request:
+            return self.reply(data, kind="video/mp4", extra_headers=headers)
+        match = re.fullmatch(r"bytes=(\d{0,12})-(\d{0,12})", request)
+        if match and (match[1] or match[2]):
+            size = len(data)
+            start = int(match[1]) if match[1] else max(0, size - int(match[2]))
+            end = min(size - 1, int(match[2])) if match[1] and match[2] else size - 1
+            if start <= end:
+                headers["Content-Range"] = f"bytes {start}-{end}/{size}"
+                return self.reply(data[start:end + 1], 206, "video/mp4", headers)
+        headers["Content-Range"] = f"bytes */{len(data)}"
+        return self.reply(b"", 416, "video/mp4", headers)
+
     def do_GET(self):
         if not self.host_ok():
             return self.reply({"error": "Hôte non autorisé."}, 403)
         path = urlsplit(self.path).path
+        if path == "/demo.mp4":
+            return self.serve_demo_video()
         if path in PAGES:
             name, kind = PAGES[path]
             return self.reply((ROOT / name).read_bytes(), kind=kind)

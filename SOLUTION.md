@@ -76,7 +76,7 @@ Only specialists see files. The arbiter consumes a validated structured store an
 | `POST /review` | `{ "id":"…", "action":"request_evidence", "note":"…" }`; HTTP 201 and immutable event snapshot; does not move money or rewrite analysis |
 | `GET /metrics` | Development benchmark artifact, separate from local activity |
 
-POST requires `Content-Type: application/json` and returned token in `X-VeriClaim-Session`. Over-limit queue capacity returns 429. `results/verified/example-decision.json` is the official-compatible wire decision, not the job wrapper. `fraud_assessment` and `completeness` disambiguate the numeric fraud field and existing route categories; `compensation.final` is authoritative decimal text when present.
+POST requires `Content-Type: application/json` and returned token in `X-VeriClaim-Session`. Over-limit queue capacity returns 429. `results/example-decision.json` is the official-compatible wire decision, not the job wrapper. `fraud_assessment` and `completeness` disambiguate the numeric fraud field and existing route categories; `compensation.final` is authoritative decimal text when present.
 
 ## Security and retention
 

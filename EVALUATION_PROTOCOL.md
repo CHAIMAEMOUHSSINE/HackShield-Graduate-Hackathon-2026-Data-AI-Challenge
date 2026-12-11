@@ -11,7 +11,7 @@ py -3.12 -S verify_publication.py
 Le score publié est présent uniquement lorsque son calcul est interprétable. Le taux de revue inclut les routes humaine et fraude. Les nombres de rejets techniques distinguent forme, police, extraction et validation. Le p95 est le rang supérieur `ceil(0,95 × n)` ; à quatre exemples il représente le maximum et doit rester descriptif. Aucun modèle n’est chargé pendant ces mesures. Le rapport enregistre l’environnement et les durées de cette exécution.
 
 - [Rapport du gate de rendu](results/submission/evaluation.json)
-- [Sortie canonique](results/verified/example-decision.json)
+- [Sortie canonique](results/example-decision.json)
 - [Ablation de développement](results/verified/ablation.json)
 - [Exécution OCR, image et audio](results/verified/tri-modal-smoke.json)
 - [Limites, coûts et échecs conservés](DELIVERY_REPORT.md)

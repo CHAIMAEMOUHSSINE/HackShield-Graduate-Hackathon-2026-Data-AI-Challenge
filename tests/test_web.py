@@ -57,3 +57,16 @@ class Web(unittest.TestCase):
         _, updated = self.call("/jobs/" + job["id"])
         self.assertEqual(updated["result"]["d"], d)
         self.assertEqual(updated["reviews"], [event])
+
+    def test_silent_demo_page_and_video_ranges(self):
+        with urlopen(self.base + "/demo", timeout=5) as response:
+            self.assertIn(b"/demo.mp4", response.read())
+        data = ui.DEMO_VIDEO.read_bytes()
+        with urlopen(Request(self.base + "/demo.mp4", headers={"Range": "bytes=0-31"}), timeout=5) as response:
+            self.assertEqual(response.status, 206)
+            self.assertEqual(response.headers["Content-Range"], f"bytes 0-31/{len(data)}")
+            self.assertEqual(response.headers["Content-Type"], "video/mp4")
+            self.assertEqual(response.read(), data[:32])
+        with self.assertRaises(HTTPError) as exc:
+            urlopen(Request(self.base + "/demo.mp4", headers={"Range": "bytes=999999999-"}), timeout=5)
+        self.assertEqual(exc.exception.code, 416)

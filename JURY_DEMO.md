@@ -1,22 +1,20 @@
-# Jury demo — six-minute runbook
+# Démonstration VeriClaim — cinq minutes, sans audio
 
 Before the demo: run `py -3.12 -m unittest discover -s tests -v`, `py -3.12 run.py` and `py -3.12 ablate.py`. Launch `py -3.12 ui.py`, then open `http://127.0.0.1:8000`. Leave the neural adapters optional; the four official cases do not need models, internet or credentials. The [evaluation report](results/submission/evaluation.json) is available separately from the dashboard.
 
-For the six-minute slide support, run `py -3.12 -S prepare_demo.py` and open
-`http://127.0.0.1:8000/jury` in the same browser. This creates six local synthetic
-jobs so the links work before the demo. If a port is occupied, use `ui.py --port 8001`
-and change both links accordingly. The presentation has a print layout for an
-offline backup. The complete procedure and expected observations are below.
+La [vidéo de démonstration](docs/DEMO_VERICLAIM.mp4) est sans piste audio et se lit aussi depuis
+`http://127.0.0.1:8000/demo`. Pour la version interactive, exécuter `py -3.12 -S prepare_demo.py`
+et ouvrir `http://127.0.0.1:8000/jury`. Les six dossiers créés sont synthétiques et ne demandent
+aucun modèle ni audio. Si le port est occupé, passer `--port 8001` à `ui.py` et adapter les liens.
 
-| Time | What to show | Expected, verifiable result |
+| Temps | Étape | Résultat vérifiable |
 |---|---|---|
-| 0:00–0:40 | Dashboard → Nouveau dossier | Explain: missing evidence is not fraud, retrieval is not a contractual conclusion, and recommendations never execute a payment. |
-| 0:40–1:40 | `CLM-SYN-001` → Compensation → click a citation | Covered / automatic. Relevant synthetic quote €1,850, registry deductible €300, €1,550. Read the actual `C-05` text. |
-| 1:40–2:55 | `CLM-SYN-003` → Cohérence & risque → Documents | Quote pre-dates incident, claimed estimate exceeds quote; `1-(1-.50)(1-.40)=.70`. Fraud review, no payment, no accusation. Inspect image tab: separate SVG geometry label; not a YOLO passthrough. |
-| 2:55–3:35 | `CLM-SYN-002` or `piece absente` | Human review, unknown risk or insufficient evidence; show actual stage status and no invented amount. |
-| 3:35–4:05 | `CLM-SYN-004` | Automatic contract exclusion; `C-02` actually supports the decision. Collision quote irrelevant. UI shows unassessed risk despite compatibility label `low`. |
-| 4:05–4:55 | Override on case 003 → export JSON; run injection test below | A reason is mandatory and original machine recommendation remains. Instructions in a document leave the decision unchanged. |
-| 4:55–6:00 | Jury presentation: measures and limitations | State 4 public cases and 7 development perturbations, not real fraud metrics. If local models passed smoke, show their actual structured outputs as separate observations. Do not promise that optional inference will finish in the pitch window. |
+| 0:00–0:30 | Objectif | Distinguer couverture, complétude et risque. |
+| 0:30–1:15 | Tableau de bord et EvidenceStore | L’arbitre lit les preuves structurées, jamais les pièces brutes. |
+| 1:15–2:10 | `CLM-SYN-001` → Compensation | 1 850 € de devis, 300 € de franchise, 1 550 € proposés. Voir `C-05`. |
+| 2:10–3:15 | `CLM-SYN-003` → Cohérence & risque | Deux écarts, score 70/100, revue fraude. Aucun paiement ni accusation. |
+| 3:15–4:10 | `CLM-SYN-002` et `CLM-SYN-004` | Preuves manquantes → revue humaine ; panne exclue → pas de couverture. |
+| 4:10–5:00 | Mesures et limites | 4/4 cas officiels et 7/7 perturbations ; aucun résultat généralisé à la fraude réelle. |
 
 Run the specific test on stage:
 
