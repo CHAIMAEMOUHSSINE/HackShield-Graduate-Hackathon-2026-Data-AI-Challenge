@@ -8,3 +8,4 @@
 *.mjs text eol=lf
 *.yml text eol=lf
 *.docx binary
+*.pdf binary

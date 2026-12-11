@@ -1,6 +1,6 @@
 # VeriClaim Hackathon
 
-**Branche de rendu `SQUAD_JWT` :** [checklist du rendu](SUBMISSION.md) · [démarrage local](SOLUTION.md) · [protocole d’évaluation](EVALUATION_PROTOCOL.md) · [démonstration jury](JURY_DEMO.md). Le contenu du kit officiel ci-dessous reste inchangé.
+**Branche de rendu `BRANCH_JWT` :** [rapport PDF illustré](docs/RAPPORT_VERICLAIM.pdf) · [checklist du rendu](SUBMISSION.md) · [démarrage local](SOLUTION.md) · [protocole d’évaluation](EVALUATION_PROTOCOL.md) · [démonstration jury](JURY_DEMO.md). Le contenu du kit officiel ci-dessous reste inchangé.
 
 ```powershell
 py -3.12 -S verify_submission.py
