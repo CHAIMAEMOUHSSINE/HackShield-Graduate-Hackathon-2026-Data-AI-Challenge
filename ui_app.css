@@ -16,3 +16,5 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid
 .score-card{border-color:#acc8f1;background:#f5f9ff}
 .score-card.score-high{border-color:#e8a9b4;background:#fff4f6}
 .score-high strong,.score-number.score-high{color:#92293c}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
+.hero-actions a{color:inherit;text-underline-offset:.25em}
