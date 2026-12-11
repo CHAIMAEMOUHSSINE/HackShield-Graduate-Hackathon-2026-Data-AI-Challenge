@@ -15,6 +15,12 @@ py -3.12 ui.py
 
 Open <http://127.0.0.1:8000>. The CLI and web use `vericlaim.pipeline.run`. `run.py` writes `results/verified/`; previous `results/` files are retained as historical artifacts. Use `--out` to archive each repeat run separately. The evaluation labels are not consumed during analysis. For a new directory, use `claim.json` and relative attachment paths confined to the directory. External quotes can use `claim_id`, `date` (`YYYY-MM-DD`) and `amount_eur` (decimal EUR TTC) in one JSON object or one CSV row. Equivalent labelled text fields are supported. Scans must have attachment `type:"document"` (web checkbox); otherwise supported rasters are sent to visual analysis. Arbitrary user dossiers remain for human review; they cannot obtain the kit-only SVG evidence qualification.
 
+### Démonstrations locales conservées
+
+Le tableau de bord liste aussi les exécutions en lecture seule de `.demo-local/`, conservées entre les redémarrages. Avec l’interpréteur et les modèles facultatifs configurés ci-dessous, `python prepare_demo.py --photos "$HOME\Downloads\archive (1)"` lance les dix scénarios et reprend les dossiers incomplets sans remplacer les résultats sauvegardés. Il copie seulement quatre JPEG de validation à titre illustratif et génère les PDF et les WAV de test. Les photos ne sont pas des preuves liées aux sinistres fictifs. Le répertoire reste local et est ignoré par Git.
+
+Ouvrir `http://127.0.0.1:8000/?dossier=demo-01` pour voir le score du cas suspect ; l’onglet **Cohérence & risque** détaille les règles. Le tableau de bord distingue un score calculé de **0 / 100**, **Non évalué** et **Non applicable**. Pour une deuxième instance en parallèle, lancer `py -3.12 ui.py --port 8001` et remplacer `8000` par `8001` dans l’adresse.
+
 ## Optional real inference
 
 Install dependencies in a virtual environment, not the base demo interpreter. Review the [Ultralytics licensing terms](https://www.ultralytics.com/license) before redistribution or deployment. Install only from trusted sources; weights may contain executable Python serialization. Do not upload checkpoint files to the app.
