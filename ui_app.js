@@ -139,6 +139,11 @@ function evidenceView(e) {
     text("div",e.evidence_id,"eyebrow"),text("h2",e.source_ref),text("p",e.claim),
     text("small",[a.extraction_method,a.validation_status,a.relevance_status].filter(Boolean).join(" · ")));
   if (saved) item.append(text("p",saved.context,"notice"));
+  if (e.source_type==="image" && saved) {
+    for (const report of (job.media || []).filter(x=>x.kind==="photo_report")) {
+      item.append(make("p",{},make("a",{href:report.url,target:"_blank",rel:"noopener"},"Ouvrir le rapport PDF de cette photo réelle")));
+    }
+  }
   const preview=a.extraction_method==="synthetic_svg_geometry"?`/fixtures/${encodeURIComponent(e.source_ref)}`:local?.preview;
   if (e.source_type==="image" && preview) item.append(imageView(preview,e,(a.detections||[]).map(d=>d.bounding_box)));
   if (e.source_type==="pdf" && local?.preview) item.append(imageView(local.preview,e,
@@ -183,6 +188,7 @@ function renderResult() {
     metric("Couverture",loc(d.coverage),"Évaluation contractuelle"),metric("Complétude",loc(d.completeness.status),"État des pièces"),
     metric("Montant éligible",d.eligible_amount_eur==null?"—":money(d.eligible_amount_eur),loc(d.route))),tabs);
   if (currentTab==="overview") {
+    const reports=(job.media || []).filter(x=>x.kind==="photo_report");
     const timeline=evidences.flatMap(e=>{
       const a=e.attributes;
       if(e.source_type==="form" && a.date) return [[a.date,"Date déclarée du sinistre",chip(e.evidence_id)]];
@@ -194,6 +200,8 @@ function renderResult() {
       panel("À vérifier",...(d.errors.length?d.errors.map(x=>text("p",x,"notice alert")):[text("p","Aucune erreur de traitement signalée.")]),
         ...d.completeness.missing.map(x=>text("p",x)),text("small","Un risque élevé ne prouve pas une fraude."))),
       ...(timeline.length? [panel("Chronologie du dossier",table(["DATE","SOURCE","PREUVE"],timeline))]:[]),
+      ...(reports.length? [panel("Rapport de la photo réelle",...reports.map(r=>make("p",{},
+        make("a",{href:r.url,target:"_blank",rel:"noopener"},"Consulter le PDF : photo et annotations de l’archive"))))]:[]),
       panel("Projet de lettre",text("p",job.result.letter),btn("Exporter le rapport JSON",exportReport)));
   } else if (currentTab==="findings") {
     box.append(panel("Règles et contributions",text("p",store.fraud.formula || "Non évalué."),
