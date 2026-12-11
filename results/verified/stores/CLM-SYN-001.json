@@ -1,0 +1,369 @@
+{
+  "schema_version": "2026.2",
+  "claim_id": "CLM-SYN-001",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident",
+      "source_type": "form",
+      "source_ref": "claim.json#/incident",
+      "claim": "D\u00e9claration (2026-11-17) : Lateral impact while parking.",
+      "confidence": 1.0,
+      "attributes": {
+        "date": "2026-11-17",
+        "type": "collision",
+        "description": "Lateral impact while parking.",
+        "amount_eur": "1850.00",
+        "vehicle_id": null,
+        "claim_id": "CLM-SYN-001",
+        "declared_at": null,
+        "extraction_method": "structured_json",
+        "confidence_type": "parser_not_calibrated",
+        "validation_status": "validated",
+        "relevance_status": "relevant",
+        "owner_claim_id": "CLM-SYN-001"
+      }
+    },
+    {
+      "evidence_id": "ev-form-policy",
+      "source_type": "form",
+      "source_ref": "POL-SYN-AUTO-001",
+      "claim": "Police POL-SYN-AUTO-001 \u00b7 franchise 300.00 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "deductible_eur": "300.00",
+        "collision": true,
+        "legacy_sample": false,
+        "policy_id": "POL-SYN-AUTO-001",
+        "extraction_method": "trusted_policy_registry",
+        "from": "2026-01-01",
+        "to": "2026-12-31",
+        "confidence_type": "parser_not_calibrated",
+        "validation_status": "validated",
+        "relevance_status": "relevant",
+        "owner_claim_id": "CLM-SYN-001"
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-01",
+      "source_type": "contract",
+      "source_ref": "C-01",
+      "claim": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause": "C-01",
+        "title": "Collision damage",
+        "role": "collision",
+        "retrieval_scores": {
+          "collision": 7.872535,
+          "exclusion": 1.181057,
+          "completeness": 0.445544,
+          "fraud": 0.0,
+          "deductible": 0.851646
+        },
+        "policy_version": "b6cbb4cb10a143c7ccc60ef38c4979aba9ba069db5145b78f89c76cc9235aaed",
+        "content_hash": "38c11f9325ee2fe44803ab7f60c59efafa3c84637c8d6575d6d1160b83067732",
+        "source_document": "auto-policy-synthetic.md",
+        "extraction_method": "bm25_and_reviewed_clause_roles",
+        "relevance_status": "relevant",
+        "validation_status": "validated",
+        "confidence_type": "parser_not_calibrated",
+        "owner_claim_id": "CLM-SYN-001"
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-02",
+      "source_type": "contract",
+      "source_ref": "C-02",
+      "claim": "Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause": "C-02",
+        "title": "Mechanical failure",
+        "role": "exclusion",
+        "retrieval_scores": {
+          "collision": 1.701351,
+          "exclusion": 10.631722,
+          "completeness": 0.344256,
+          "fraud": 0.0,
+          "deductible": 0.0
+        },
+        "policy_version": "b6cbb4cb10a143c7ccc60ef38c4979aba9ba069db5145b78f89c76cc9235aaed",
+        "content_hash": "04c9b91fc903ff835e3cc82f3129673d20b19a6b115d3e2a9728423f8c1d0dec",
+        "source_document": "auto-policy-synthetic.md",
+        "extraction_method": "bm25_and_reviewed_clause_roles",
+        "relevance_status": "relevant",
+        "validation_status": "validated",
+        "confidence_type": "parser_not_calibrated",
+        "owner_claim_id": "CLM-SYN-001"
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-03",
+      "source_type": "contract",
+      "source_ref": "C-03",
+      "claim": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause": "C-03",
+        "title": "Evidence requirement",
+        "role": "completeness",
+        "retrieval_scores": {
+          "collision": 0.270648,
+          "exclusion": 0.0,
+          "completeness": 7.115851,
+          "fraud": 1.647264,
+          "deductible": 0.0
+        },
+        "policy_version": "b6cbb4cb10a143c7ccc60ef38c4979aba9ba069db5145b78f89c76cc9235aaed",
+        "content_hash": "a8b15808bf3050d43d9df4faf96761be59d0c3f4f73bb6edb1551f691f301937",
+        "source_document": "auto-policy-synthetic.md",
+        "extraction_method": "bm25_and_reviewed_clause_roles",
+        "relevance_status": "relevant",
+        "validation_status": "validated",
+        "confidence_type": "parser_not_calibrated",
+        "owner_claim_id": "CLM-SYN-001"
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-04",
+      "source_type": "contract",
+      "source_ref": "C-04",
+      "claim": "Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause": "C-04",
+        "title": "Fraud review",
+        "role": "fraud",
+        "retrieval_scores": {
+          "collision": 0.253942,
+          "exclusion": 0.0,
+          "completeness": 1.356955,
+          "fraud": 6.949628,
+          "deductible": 0.77279
+        },
+        "policy_version": "b6cbb4cb10a143c7ccc60ef38c4979aba9ba069db5145b78f89c76cc9235aaed",
+        "content_hash": "7734a7d0338a5a8b09ab4acf87f30b791f793e6ac548da56f83fbad0f2794941",
+        "source_document": "auto-policy-synthetic.md",
+        "extraction_method": "bm25_and_reviewed_clause_roles",
+        "relevance_status": "relevant",
+        "validation_status": "validated",
+        "confidence_type": "parser_not_calibrated",
+        "owner_claim_id": "CLM-SYN-001"
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-05",
+      "source_type": "contract",
+      "source_ref": "C-05",
+      "claim": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause": "C-05",
+        "title": "Deductible",
+        "role": "deductible",
+        "retrieval_scores": {
+          "collision": 0.930796,
+          "exclusion": 0.0,
+          "completeness": 0.0,
+          "fraud": 0.930796,
+          "deductible": 8.270673
+        },
+        "policy_version": "b6cbb4cb10a143c7ccc60ef38c4979aba9ba069db5145b78f89c76cc9235aaed",
+        "content_hash": "3b6099323cee9374a04c6582846aab47d714b4b6b39a1f899883b70e86237fdb",
+        "source_document": "auto-policy-synthetic.md",
+        "extraction_method": "bm25_and_reviewed_clause_roles",
+        "relevance_status": "relevant",
+        "validation_status": "validated",
+        "confidence_type": "parser_not_calibrated",
+        "owner_claim_id": "CLM-SYN-001"
+      }
+    },
+    {
+      "evidence_id": "ev-image-1",
+      "source_type": "image",
+      "source_ref": "damage-left-side.svg",
+      "claim": "Illustration synth\u00e9tique : marque graphique \u00ab moderate \u00bb.",
+      "confidence": 1.0,
+      "attributes": {
+        "severity": "moderate",
+        "zone": "cote gauche",
+        "confidence_type": "heuristic_not_calibrated",
+        "content_hash": "929b7e6954c199efb48750dcf1e7647bdae9b2548c187259484a5d45bfef484b",
+        "extraction_method": "synthetic_svg_geometry",
+        "validation_status": "observed",
+        "relevance_status": "relevant",
+        "supports_damage": true,
+        "limitations": [
+          "Synthetic red geometry; not a YOLO prediction or absence-of-damage assessment"
+        ],
+        "owner_claim_id": "CLM-SYN-001"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-2",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt",
+      "claim": "Devis : 2026-11-18, 1850.00 EUR TTC.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount_eur": "1850.00",
+        "date": "2026-11-18",
+        "incident_date": null,
+        "claim_id": null,
+        "vehicle_id": null,
+        "policy_id": null,
+        "zone": "aile avant gauche et portiere avant gauche",
+        "reference": "DEV-001",
+        "fields": [
+          {
+            "field_name": "reference",
+            "original_value": "DEV-001",
+            "normalized_value": "DEV-001",
+            "source_text": "Reference: DEV-001",
+            "page_number": null,
+            "bounding_box": null,
+            "confidence": null,
+            "extraction_method": "native_text",
+            "validation_status": "validated"
+          },
+          {
+            "field_name": "zone",
+            "original_value": "aile avant gauche et portiere avant gauche",
+            "normalized_value": "aile avant gauche et portiere avant gauche",
+            "source_text": "Zone: aile avant gauche et portiere avant gauche",
+            "page_number": null,
+            "bounding_box": null,
+            "confidence": null,
+            "extraction_method": "native_text",
+            "validation_status": "validated"
+          },
+          {
+            "field_name": "amount",
+            "original_value": "1850 EUR",
+            "normalized_value": "1850.00",
+            "source_text": "Montant total TTC: 1850 EUR",
+            "page_number": null,
+            "bounding_box": null,
+            "confidence": null,
+            "extraction_method": "native_text",
+            "validation_status": "validated"
+          },
+          {
+            "field_name": "date",
+            "original_value": "2026-11-18",
+            "normalized_value": "2026-11-18",
+            "source_text": "Date du devis: 2026-11-18",
+            "page_number": null,
+            "bounding_box": null,
+            "confidence": null,
+            "extraction_method": "native_text",
+            "validation_status": "validated"
+          }
+        ],
+        "content_hash": "92a028d4da969c13fe7f24b2880703983c80af3da35ef5ca4f0f78f84ccfa191",
+        "extraction_method": "native_text",
+        "currency": "EUR",
+        "model_version": null,
+        "ocr_snippets": [],
+        "validation_status": "validated",
+        "limitations": [],
+        "relevance_status": "relevant",
+        "confidence_type": "parser_not_calibrated",
+        "relevance_reasons": [
+          "bundled_fixture_attachment"
+        ],
+        "owner_claim_id": "CLM-SYN-001"
+      }
+    }
+  ],
+  "errors": [],
+  "fraud": {
+    "score": 0.0,
+    "signals": [],
+    "assessment": "assessed",
+    "method": "bounded",
+    "formula": "1 - product(1 - contribution)",
+    "threshold": 0.5
+  },
+  "consistency": {
+    "status": "consistent",
+    "issues": []
+  },
+  "integrity": {
+    "matches": [],
+    "image_count": 1,
+    "historical_search": "not_available"
+  },
+  "findings": [
+    {
+      "finding_id": "finding-1",
+      "rule_id": "quote_checks_passed",
+      "description": "Aucune alerte d\u00e9tect\u00e9e par les deux contr\u00f4les du devis.",
+      "compared_values": {
+        "quote_date": "2026-11-18",
+        "quote_eur": "1850.00"
+      },
+      "evidence_ids": [
+        "ev-form-incident",
+        "ev-pdf-estimate-2"
+      ],
+      "status": "informative",
+      "severity": "informative",
+      "reliability": "not_decision_grade",
+      "relevance": "not_established",
+      "affects_payment": false,
+      "affects_coverage": false,
+      "affects_fraud_score": false,
+      "weight": 0.0,
+      "signal_strength": 0,
+      "contribution": 0.0,
+      "recommended_action": "V\u00e9rifier les pi\u00e8ces et confirmer le lien avec le sinistre.",
+      "limitations": [
+        "An inconsistency is not proof of intent."
+      ]
+    }
+  ],
+  "completeness": {
+    "status": "complete",
+    "missing": []
+  },
+  "stages": {
+    "form": {
+      "status": "completed",
+      "ms": 0.26
+    },
+    "policy": {
+      "status": "completed",
+      "ms": 1.58
+    },
+    "documents": {
+      "status": "completed",
+      "ms": 8.08
+    },
+    "images": {
+      "status": "completed",
+      "ms": 5.43
+    },
+    "audio": {
+      "status": "skipped",
+      "ms": null
+    },
+    "evidence": {
+      "status": "completed",
+      "ms": 0.23
+    },
+    "consistency": {
+      "status": "completed",
+      "ms": 0.18
+    },
+    "arbiter": {
+      "status": "completed",
+      "ms": 0.59
+    },
+    "validation": {
+      "status": "completed",
+      "ms": 0.43
+    }
+  }
+}
