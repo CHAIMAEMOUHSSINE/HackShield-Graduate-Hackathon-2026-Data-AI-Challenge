@@ -9,6 +9,7 @@ SECRET = re.compile(rb"gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|"
                     rb"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----")
 LOCAL_DIRS = {".venv", ".demo-local", "models-local", "__pycache__", "node_modules"}
 RAW_SUFFIXES = {".zip", ".pt", ".pth", ".wav", ".mp3", ".ogg", ".m4a", ".jpg", ".jpeg", ".png", ".bin", ".pyc", ".log"}
+PUBLIC_DEMO_PATH = "docs/DEMO_VERICLAIM.mp4"
 
 
 def check_path(name):
@@ -31,11 +32,16 @@ def verify(root):
         path = root / name
         if not path.is_file():
             findings.append(f"{name}: file missing")
-        elif path.stat().st_size > 2 * 1024 * 1024:
-            findings.append(f"{name}: tracked file exceeds 2 MiB")
+        elif path.stat().st_size > file_size_limit(name):
+            findings.append(f"{name}: tracked file exceeds {file_size_limit(name) // (1024 * 1024)} MiB")
         elif SECRET.search(path.read_bytes()):
             findings.append(f"{name}: credential-like pattern, review required")
     return len(files), findings
+
+
+def file_size_limit(name):
+    # This one browser-ready, reviewed export is not the original screen recording.
+    return (8 if name == PUBLIC_DEMO_PATH else 2) * 1024 * 1024
 
 
 def main():

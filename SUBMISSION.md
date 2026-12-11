@@ -10,7 +10,7 @@
 - [x] Revue humaine : [preuve manquante](results/verified/stores/CLM-SYN-002.json) ; [revue fraude](results/verified/stores/CLM-SYN-003.json).
 - [x] Évaluation : [protocole](EVALUATION_PROTOCOL.md), [chiffres et matrices](results/submission/evaluation.json), [sorties des modèles](results/verified/tri-modal-smoke.json).
 - [x] [Limites, coûts, latence et risques](DELIVERY_REPORT.md), [règles de sécurité](SECURITY.md).
-- [x] Démonstration de **cinq minutes sans audio** : [vidéo MP4](docs/DEMO_VERICLAIM.mp4), disponible sur `http://127.0.0.1:8000/demo`, et [déroulé pour le jury](JURY_DEMO.md).
+- [x] Démonstration de **l’équipe, sans audio (4 min 53)** : [vidéo MP4](docs/DEMO_VERICLAIM.mp4), disponible sur `http://127.0.0.1:8000/demo`, et [déroulé de cinq minutes pour le jury](JURY_DEMO.md).
 - [x] Aucun secret ni pièce privée ajouté à ce rendu. [Contrôle de publication](verify_publication.py) et [provenance des médias](MEDIA_PROVENANCE.md).
 
 ## Format de demonstration
