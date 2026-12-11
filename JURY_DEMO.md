@@ -2,6 +2,12 @@
 
 Before the demo: run `py -3.12 -m unittest discover -s tests -v`, `py -3.12 run.py` and `py -3.12 ablate.py`. Launch `py -3.12 ui.py`, then open `http://127.0.0.1:8000`. Leave the neural adapters optional; the four official cases do not need models, internet or credentials. The Verify tab does not interpolate or simulate results.
 
+For the six-minute slide support, run `py -3.12 -S prepare_demo.py` and open
+`http://127.0.0.1:8000/jury` in the same browser. This creates six local synthetic
+jobs so the links work before the demo. If a port is occupied, use `ui.py --port 8001`
+and change both links accordingly. The presentation has a print layout for an
+offline backup. The complete procedure and expected observations are below.
+
 | Time | What to show | Expected, verifiable result |
 |---|---|---|
 | 0:00–0:40 | Dashboard → Nouveau dossier | Explain: missing evidence is not fraud, retrieval is not a contractual conclusion, and recommendations never execute a payment. |
