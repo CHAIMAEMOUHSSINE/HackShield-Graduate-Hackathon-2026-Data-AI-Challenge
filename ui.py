@@ -21,7 +21,8 @@ from vericlaim.pipeline import ASSETS, STAGES, letter, run
 ROOT = Path(__file__).resolve().parent
 CASES = {name: claim for _, name, claim, _ in scenarios()}
 PAGES = {"/": ("ui_page.html", "text/html"), "/app.js": ("ui_app.js", "text/javascript"),
-         "/app.css": ("ui_app.css", "text/css")}
+         "/app.css": ("ui_app.css", "text/css"), "/jury": ("jury.html", "text/html"),
+         "/jury.css": ("jury.css", "text/css")}
 SVG = {"/fixtures/" + p.name: p for p in ASSETS if p.suffix == ".svg"}
 MAX_REQUEST = 14 * 1024 * 1024
 MAX_UPLOAD = 10 * 1024 * 1024
