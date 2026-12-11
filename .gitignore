@@ -4,6 +4,7 @@
 __pycache__/
 .venv/
 models-local/
+.demo-local/
 *.pt
 *.pth
 data/vehide/*
