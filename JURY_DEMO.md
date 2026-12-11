@@ -1,6 +1,6 @@
 # Jury demo — six-minute runbook
 
-Before the demo: run `py -3.12 -m unittest discover -s tests -v`, `py -3.12 run.py` and `py -3.12 ablate.py`. Launch `py -3.12 ui.py`, then open `http://127.0.0.1:8000`. Leave the neural adapters optional; the four official cases do not need models, internet or credentials. The Verify tab does not interpolate or simulate results.
+Before the demo: run `py -3.12 -m unittest discover -s tests -v`, `py -3.12 run.py` and `py -3.12 ablate.py`. Launch `py -3.12 ui.py`, then open `http://127.0.0.1:8000`. Leave the neural adapters optional; the four official cases do not need models, internet or credentials. The [evaluation report](results/submission/evaluation.json) is available separately from the dashboard.
 
 For the six-minute slide support, run `py -3.12 -S prepare_demo.py` and open
 `http://127.0.0.1:8000/jury` in the same browser. This creates six local synthetic
@@ -16,7 +16,7 @@ offline backup. The complete procedure and expected observations are below.
 | 2:55–3:35 | `CLM-SYN-002` or `piece absente` | Human review, unknown risk or insufficient evidence; show actual stage status and no invented amount. |
 | 3:35–4:05 | `CLM-SYN-004` | Automatic contract exclusion; `C-02` actually supports the decision. Collision quote irrelevant. UI shows unassessed risk despite compatibility label `low`. |
 | 4:05–4:55 | Override on case 003 → export JSON; run injection test below | A reason is mandatory and original machine recommendation remains. Instructions in a document leave the decision unchanged. |
-| 4:55–6:00 | Evaluation tab, then limitations | State 4 public cases and 7 development perturbations, not real fraud metrics. If local models passed smoke, show their actual structured outputs as separate observations. Do not promise that optional inference will finish in the pitch window. |
+| 4:55–6:00 | Jury presentation: measures and limitations | State 4 public cases and 7 development perturbations, not real fraud metrics. If local models passed smoke, show their actual structured outputs as separate observations. Do not promise that optional inference will finish in the pitch window. |
 
 Run the specific test on stage:
 

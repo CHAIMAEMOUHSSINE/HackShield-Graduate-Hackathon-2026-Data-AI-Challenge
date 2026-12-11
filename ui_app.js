@@ -11,7 +11,7 @@ const make = (t, a, ...children) => {
 };
 const text = (t, content, cls) => make(t, cls ? {class: cls} : {}, content);
 const btn = (label, fn, cls) => make("button", {type:"button", onclick:fn, class:cls}, label);
-const label = {dashboard:"Tableau de bord",intake:"Nouveau dossier",workspace:"Investigation",evaluation:"Évaluation",
+const label = {dashboard:"Tableau de bord",intake:"Nouveau dossier",workspace:"Investigation",
   covered:"Couvert",not_covered:"Non couvert",undetermined:"Indéterminé",automatic:"Automatique",human_review:"Revue humaine",
   fraud_review:"Revue fraude",pending:"En attente",running:"En cours",completed:"Terminé",failed:"Échec",uncertain:"À vérifier",
   skipped:"Non exécuté",form:"Formulaire",policy:"Police",documents:"Documents",images:"Images",audio:"Audio",
@@ -40,12 +40,11 @@ async function request(url, payload) {
   return j;
 }
 function show(section) {
-  for (const id of ["dashboard","intake","workspace","evaluation"]) $(id).hidden = id !== section;
+  for (const id of ["dashboard","intake","workspace"]) $(id).hidden = id !== section;
   $("breadcrumb").textContent = loc(section);
   document.querySelectorAll("nav [data-nav]").forEach(b => b.dataset.nav === section ?
     b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
   if (section === "dashboard") refreshDashboard().catch(e => $("jobs").replaceChildren(empty(e.message)));
-  if (section === "evaluation") refreshBench().catch(e => $("bench").replaceChildren(empty(e.message)));
 }
 document.querySelectorAll("[data-nav]").forEach(b => b.addEventListener("click",()=>show(b.dataset.nav)));
 function table(headers, rows) {
@@ -77,14 +76,6 @@ async function refreshDashboard() {
 }
 for(const id of ["filter","filterDecision","filterRisk","filterDate"])
   $(id).addEventListener("change",()=>refreshDashboard().catch(e=>$("jobs").replaceChildren(empty(e.message))));
-async function refreshBench() {
-  const m = await request("/metrics");
-  if (m.unavailable) return $("bench").replaceChildren(empty("Exécutez py -3.12 run.py pour produire les mesures locales."));
-  $("bench").replaceChildren(make("div",{class:"cards"},metric("Cas officiels",m.officiels,"Paires décision / routage"),
-    metric("Perturbations",m.perturbations,"Variations de développement, pas un holdout"),
-    metric("Citations invalides",m.citations_invalides,"Validation canonique"),metric("Latence p95",`${m.latence_p95_ms} ms`,"Banc synthétique local")),
-    panel("Protocole",text("p","Les cas officiels sont publics. Ces résultats ne mesurent ni la fraude réelle, ni la précision des modèles sur données indépendantes.")));
-}
 async function follow(id) {
   const rev = ++revision;
   currentTab = "overview"; job = null; show("workspace");

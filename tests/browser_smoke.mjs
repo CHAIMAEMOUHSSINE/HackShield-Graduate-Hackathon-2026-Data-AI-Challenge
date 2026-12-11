@@ -40,6 +40,7 @@ try {
   await cmd("Page.navigate",{url:"http://127.0.0.1:8765"});
   await waitFor("document.querySelectorAll('#case option').length === 11 && document.querySelectorAll('#metricsLive .metric').length === 4");
   if(process.argv[2]) await writeFile(process.argv[2],Buffer.from((await cmd("Page.captureScreenshot",{format:"png"})).data,"base64"));
+  assert.equal(await js("document.querySelectorAll('[data-nav=evaluation], #evaluation').length"),0);
   await js(`document.querySelector('nav button[data-nav=intake]').click();document.querySelector('#case').value='CLM-SYN-003';document.querySelector('#runCase').click();`);
   await waitFor("document.querySelector('#workTitle')?.textContent === 'CLM-SYN-003' && document.querySelector('#result')?.innerText.includes('Revue fraude')");
   assert((await js("document.querySelector('#result').innerText")).includes("70 / 100"));
