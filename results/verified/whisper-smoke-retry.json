@@ -1,0 +1,89 @@
+{
+  "wall_ms": 4505.5,
+  "stages": {
+    "form": {
+      "status": "completed",
+      "ms": 0.28
+    },
+    "policy": {
+      "status": "completed",
+      "ms": 1.94
+    },
+    "documents": {
+      "status": "skipped",
+      "ms": null
+    },
+    "images": {
+      "status": "skipped",
+      "ms": null
+    },
+    "audio": {
+      "status": "failed",
+      "ms": 4501.14
+    },
+    "evidence": {
+      "status": "completed",
+      "ms": 0.28
+    },
+    "consistency": {
+      "status": "completed",
+      "ms": 0.02
+    },
+    "arbiter": {
+      "status": "completed",
+      "ms": 0.2
+    },
+    "validation": {
+      "status": "completed",
+      "ms": 0.25
+    }
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-failed-1",
+      "source_type": "audio",
+      "source_ref": "speech.wav",
+      "claim": "Traitement impossible.",
+      "confidence": 0,
+      "attributes": {
+        "validation_status": "processing_failed",
+        "relevance_status": "uncertain",
+        "extraction_method": "unavailable",
+        "content_hash": "2eadf4e4a5c3654765c5cb0f6bd04b6eb7007f3e55eb35e05a0092f1343cf569",
+        "confidence_type": "parser_not_calibrated",
+        "owner_claim_id": "SMOKE-01"
+      }
+    }
+  ],
+  "decision": {
+    "claim_id": "SMOKE-01",
+    "decision": "undetermined",
+    "route": "human_review",
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "fraud_assessment": "insufficient",
+    "eligible_amount_eur": null,
+    "compensation": null,
+    "citations": [
+      "ev-form-incident",
+      "ev-form-policy",
+      "ev-contract-c-03",
+      "C-03"
+    ],
+    "confidence": 0.0,
+    "errors": [
+      "low_quality: audio attachment 1 (model/decoder unavailable)"
+    ],
+    "needs_human_review": true,
+    "coverage": "undetermined",
+    "completeness": {
+      "status": "incomplete",
+      "missing": [
+        "linked_validated_quote",
+        "damage_evidence"
+      ]
+    },
+    "explanation": "Preuves manquantes, non reliées ou non vérifiées : compléter le dossier."
+  }
+}
