@@ -1,6 +1,14 @@
 # VeriClaim Hackathon
 
-**SQUAD_JWT :** [Démarrage local, vérification et limites](SOLUTION.md) · [Rapport de livraison](DELIVERY_REPORT.md) · [Démonstration jury](JURY_DEMO.md). Le contenu du kit officiel ci-dessous reste inchangé.
+**Branche de rendu `SQUAD_JWT` :** [checklist du rendu](SUBMISSION.md) · [démarrage local](SOLUTION.md) · [protocole d’évaluation](EVALUATION_PROTOCOL.md) · [démonstration jury](JURY_DEMO.md). Le contenu du kit officiel ci-dessous reste inchangé.
+
+```powershell
+py -3.12 -S verify_submission.py
+py -3.12 prepare_demo.py
+py -3.12 ui.py
+```
+
+Ouvrir [le tableau de bord](http://127.0.0.1:8000/) ou [la présentation de six minutes](http://127.0.0.1:8000/jury). Les modèles et photos réelles sont facultatifs ; leurs rapports sont générés localement, sans publication des originaux.
 
 VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le systeme recoit un dossier de sinistre automobile et produit une decision traceable, un score de risque de fraude et un projet de lettre.
 
