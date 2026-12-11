@@ -1,0 +1,38 @@
+{
+  "protocol": "4 public official cases + 7 development perturbations, no neural inference",
+  "python": "3.12.0",
+  "os": "Windows-11-10.0.26300-SP0",
+  "routage_exact": "11/11",
+  "routing_accuracy": 1.0,
+  "decision_accuracy": 1.0,
+  "precision_automatique": "2/2",
+  "incorrect_automatic_payments": 0,
+  "automatic_payment_recommendations": 1,
+  "automatic_payment_amount_checked": true,
+  "taux_revue_humaine": 0.82,
+  "fraud_review_proxy_tp_fp_fn": [
+    2,
+    0,
+    0
+  ],
+  "scores_fraude_evalues": [
+    0.0,
+    0.0,
+    0.4,
+    0.7,
+    0.7
+  ],
+  "echecs_par_type": {
+    "extraction_failed": 1,
+    "invalid_input": 4
+  },
+  "latence_p50_ms": 5.7,
+  "latence_p95_ms": 12.6,
+  "officiels": "4/4",
+  "perturbations": "7/7",
+  "stores_conformes_au_schema": "11/11",
+  "citations_invalides": 0,
+  "latence_moyenne_ms": 6.5,
+  "latence_max_ms": 12.6,
+  "cout_api_eur_mode_local": 0
+}
