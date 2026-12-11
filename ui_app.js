@@ -25,6 +25,10 @@ const money = v => new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR
 const metric = (title, value, note) => make("div",{class:"metric"},text("div",title,"eyebrow"),text("strong",value),text("small",note));
 const panel = (title,...body) => make("article",{class:"panel"},text("h2",title),...body);
 const empty = message => text("div",message,"empty");
+const fraudScore = d => d.fraud_assessment==="assessed"?`${Math.round(d.fraud_score*100)} / 100`:
+  d.fraud_assessment==="not_applicable"?"Non applicable":"Non évalué";
+const fraudNote = d => d.fraud_assessment==="assessed"?(d.fraud_risk==="high"?"Signal élevé · à vérifier":"Sous le seuil de revue fraude"):
+  d.fraud_assessment==="not_applicable"?"Contrôle du devis de collision non applicable":"Preuves insuffisantes : ce n’est pas un score de 0";
 let job, media = [], selectedFiles = [], token, busy = false, currentTab = "overview", revision = 0;
 let mediaJobId, uploadHint;
 
@@ -57,7 +61,7 @@ async function refreshDashboard() {
     (!filters[2] || r.d && (r.d.fraud_assessment==="assessed"?r.d.fraud_risk:"unknown")===filters[2]) &&
     (!filters[3] || r.at.slice(0,10)>=filters[3]));
   $("metricsLive").replaceChildren(
-    metric("Dossiers analysés",done.length,"Dans cette session"),metric("Revue nécessaire",done.filter(x=>x.d.route!=="automatic").length,"Humaine ou fraude"),
+    metric("Dossiers analysés",done.length,`${done.filter(x=>x.archived).length} démo(s) conservée(s)`),metric("Revue nécessaire",done.filter(x=>x.d.route!=="automatic").length,"Humaine ou fraude"),
     metric("Revue fraude",done.filter(x=>x.d.route==="fraud_review").length,
       `${done.filter(x=>x.d.completeness?.status==="incomplete").length} dossier(s) incomplet(s)`),
     metric("Latence moyenne",done.length?`${(done.reduce((s,x)=>s+x.ms,0)/done.length).toFixed(1)} ms`:"—",
@@ -65,9 +69,11 @@ async function refreshDashboard() {
   const paid = done.filter(x=>x.d.eligible_amount_eur!=null);
   $("jobs").previousElementSibling.querySelector(".eyebrow").textContent = paid.length ?
     `ACTIVITÉ LOCALE · MONTANT ÉLIGIBLE TOTAL ${money(paid.reduce((s,x)=>s+x.d.eligible_amount_eur,0))}` : "ACTIVITÉ LOCALE";
-  $("jobs").replaceChildren(filtered.length?table(["DOSSIER","DATE UTC","DÉCISION","ROUTAGE",""],
-    filtered.map(x=>[x.d?.claim_id || x.label,x.at,x.d?loc(x.d.decision):pill(x.state),
-      x.d?pill(x.d.route):"—",btn("Ouvrir",()=>follow(x.id))])):empty("Aucun dossier dans cette vue. Lancez une analyse pour alimenter la file."));
+  $("jobs").replaceChildren(filtered.length?table(["DOSSIER","DATE UTC","DÉCISION","ROUTAGE","SCORE DE FRAUDE",""],
+    filtered.map(x=>[make("div",{},text("strong",x.d?.claim_id || x.label),x.archived?text("small",x.label,"demo-caption"):null),
+      x.at,x.d?loc(x.d.decision):pill(x.state),x.d?pill(x.d.route):"—",
+      x.d?text("strong",fraudScore(x.d),`score-number ${x.d.fraud_assessment==="assessed" && x.d.fraud_risk==="high"?"score-high":""}`):"—",
+      btn("Ouvrir",()=>follow(x.id))])):empty("Aucun dossier dans cette vue. Lancez une analyse pour alimenter la file."));
 }
 for(const id of ["filter","filterDecision","filterRisk","filterDate"])
   $(id).addEventListener("change",()=>refreshDashboard().catch(e=>$("jobs").replaceChildren(empty(e.message))));
@@ -126,10 +132,13 @@ function imageView(src, record, boxes) {
   return make("div",{},make("div",{class:"media-box"},img,c),boxes.length?btn("Afficher / masquer les annotations",()=>{c.hidden=!c.hidden;}):null);
 }
 function evidenceView(e) {
-  const a=e.attributes, local=mediaJobId===job.id?media.find(x=>x.name===e.source_ref):null;
+  const a=e.attributes, saved=job.media?.find(x=>x.name===e.source_ref);
+  const local=saved?{name:saved.name,source:saved.url,preview:saved.kind==="image"?saved.url:null,
+    audio:saved.kind==="audio"?saved.url:null}:mediaJobId===job.id?media.find(x=>x.name===e.source_ref):null;
   const item=make("article",{class:"panel evidence",tabindex:"-1",id:`record-${e.evidence_id}`},
     text("div",e.evidence_id,"eyebrow"),text("h2",e.source_ref),text("p",e.claim),
     text("small",[a.extraction_method,a.validation_status,a.relevance_status].filter(Boolean).join(" · ")));
+  if (saved) item.append(text("p",saved.context,"notice"));
   const preview=a.extraction_method==="synthetic_svg_geometry"?`/fixtures/${encodeURIComponent(e.source_ref)}`:local?.preview;
   if (e.source_type==="image" && preview) item.append(imageView(preview,e,(a.detections||[]).map(d=>d.bounding_box)));
   if (e.source_type==="pdf" && local?.preview) item.append(imageView(local.preview,e,
@@ -142,8 +151,8 @@ function evidenceView(e) {
     table(["PAGE","TEXTE","SCORE OCR"],a.ocr_snippets.map(r=>[r.page_number,r.text,r.confidence]))));
   if (a.detections?.length) item.append(table(["CLASSE","BOÎTE","SCORE DU MODÈLE"],
     a.detections.map(d=>[d.label,d.bounding_box.join(", "),d.confidence])));
+  const player=local?.audio?make("audio",{controls:"",src:local.audio,preload:"metadata"}):null;
   if (a.segments) {
-    const player=local?.audio?make("audio",{controls:"",src:local.audio,preload:"metadata"}):null;
     const wave=make("canvas",{class:"wave",width:"360",height:"44","aria-label":"Forme d’onde calculée"});
     const ctx=wave.getContext("2d");ctx.strokeStyle="#2358b9";
     a.waveform.forEach((v,i)=>{ctx.beginPath();ctx.moveTo(i*4.5,22-v*21);ctx.lineTo(i*4.5,22+v*21);ctx.stroke();});
@@ -151,7 +160,7 @@ function evidenceView(e) {
       table(["DÉBUT","FIN (s)","TRANSCRIPTION","ÉTAT"],a.segments.map(s=>[
         player?btn(`${s.start_timestamp}s`,()=>{player.currentTime=s.start_timestamp;player.play().catch(()=>{});}):s.start_timestamp,
         s.end_timestamp,s.text,s.uncertain?"Incertain":"À vérifier"])));
-  }
+  } else if (player) item.append(player);
   if (a.role) item.append(text("p",`Rôle vérifié : ${a.role} · source : ${a.source_document}`));
   if (a.limitations?.length) item.append(...a.limitations.map(x=>text("p",x,"notice")));
   item.append(make("details",{},text("summary","Provenance et attributs"),text("pre",JSON.stringify(a,null,2))));
@@ -162,12 +171,15 @@ const sections={overview:"Synthèse",findings:"Cohérence & risque",sources:"For
 function renderResult() {
   const {d,store,evidences}=job.result;
   $("workTitle").textContent=d.claim_id;
-  const score=d.fraud_assessment==="assessed"?`${Math.round(d.fraud_score*100)} / 100`:"Non évalué";
+  const score=fraudScore(d);
   const tabs=make("nav",{class:"tabs","aria-label":"Sections du dossier"},...Object.entries(sections)
     .map(([key,name])=>make("button",{type:"button","aria-pressed":String(currentTab===key),onclick:()=>{currentTab=key;renderResult();}},name)));
   const box=$("result");
+  const riskCard=metric("Score de fraude",score,fraudNote(d));
+  riskCard.classList.add("score-card");
+  if(d.fraud_assessment==="assessed" && d.fraud_risk==="high")riskCard.classList.add("score-high");
   box.replaceChildren(make("div",{class:"cards"},
-    metric("Risque d’investigation",score,d.fraud_assessment==="assessed"?loc(d.fraud_risk):"Non interprétable comme zéro risque"),
+    riskCard,
     metric("Couverture",loc(d.coverage),"Évaluation contractuelle"),metric("Complétude",loc(d.completeness.status),"État des pièces"),
     metric("Montant éligible",d.eligible_amount_eur==null?"—":money(d.eligible_amount_eur),loc(d.route))),tabs);
   if (currentTab==="overview") {
@@ -200,6 +212,11 @@ function renderResult() {
       ["Franchise",c.deductible],["Montant final",c.final]]),...c.steps.map(x=>text("p",x)),...c.evidence_ids.map(chip))
       :panel("Calcul non publié",text("p","Aucun montant automatique n’est établi pour ce dossier.")));
   } else if (currentTab==="audit") {
+    if (job.archived) {
+      box.append(panel("Analyse de démonstration conservée",text("p","Cette exécution archivée est en lecture seule."),
+        btn("Exporter le rapport JSON",exportReport)));
+      return;
+    }
     const note=make("textarea",{rows:"3",maxlength:"1500",minlength:"8",required:""}), action=make("select",{},
       ...["accept_recommendation","request_evidence","override_covered","override_not_covered"].map(x=>make("option",{value:x},loc(x))));
     const state=text("p","","notice");state.hidden=true;state.setAttribute("role","status");
@@ -263,4 +280,6 @@ $("upload").addEventListener("submit",e=>{e.preventDefault();launch(async()=>{
 });});
 request("/cases").then(c=>$("case").replaceChildren(...c.map(x=>make("option",{value:x},x))))
   .catch(e=>{$("intakeError").hidden=false;$("intakeError").textContent=e.message;});
-show("dashboard");
+const initialJob = new URLSearchParams(window.location.search).get("dossier");
+if (/^demo-[0-9]{2}$/.test(initialJob || "")) follow(initialJob);
+else show("dashboard");
