@@ -1,0 +1,260 @@
+{
+  "wall_ms": 15229.0,
+  "stages": {
+    "form": {
+      "status": "completed",
+      "ms": 0.29
+    },
+    "policy": {
+      "status": "completed",
+      "ms": 1.69
+    },
+    "documents": {
+      "status": "uncertain",
+      "ms": 15224.96
+    },
+    "images": {
+      "status": "skipped",
+      "ms": null
+    },
+    "audio": {
+      "status": "skipped",
+      "ms": null
+    },
+    "evidence": {
+      "status": "completed",
+      "ms": 0.24
+    },
+    "consistency": {
+      "status": "completed",
+      "ms": 0.04
+    },
+    "arbiter": {
+      "status": "completed",
+      "ms": 0.34
+    },
+    "validation": {
+      "status": "completed",
+      "ms": 0.3
+    }
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-pdf-estimate-1",
+      "source_type": "pdf",
+      "source_ref": "quote.pdf",
+      "claim": "Devis : date ou montant TTC EUR non vérifié.",
+      "confidence": 0.0,
+      "attributes": {
+        "amount_eur": null,
+        "date": null,
+        "incident_date": null,
+        "claim_id": null,
+        "vehicle_id": null,
+        "policy_id": null,
+        "zone": null,
+        "reference": null,
+        "fields": [
+          {
+            "field_name": "claim_id",
+            "original_value": "SMOKE-01",
+            "normalized_value": "SMOKE-01",
+            "source_text": "Claim ID: SMOKE-01",
+            "page_number": 1,
+            "bounding_box": [
+              [
+                83.0,
+                73.0
+              ],
+              [
+                637.0,
+                73.0
+              ],
+              [
+                637.0,
+                135.0
+              ],
+              [
+                83.0,
+                135.0
+              ]
+            ],
+            "confidence": 0.82166,
+            "extraction_method": "easyocr",
+            "validation_status": "uncertain"
+          },
+          {
+            "field_name": "date",
+            "original_value": "2026-11-18",
+            "normalized_value": "2026-11-18",
+            "source_text": "Date du devis: 2026-11-18",
+            "page_number": 1,
+            "bounding_box": [
+              [
+                87.0,
+                173.0
+              ],
+              [
+                809.0,
+                173.0
+              ],
+              [
+                809.0,
+                235.0
+              ],
+              [
+                87.0,
+                235.0
+              ]
+            ],
+            "confidence": 0.70261,
+            "extraction_method": "easyocr",
+            "validation_status": "uncertain"
+          },
+          {
+            "field_name": "amount",
+            "original_value": "1850 EUR",
+            "normalized_value": "1850.00",
+            "source_text": "Montant total TTC: 1850 EUR",
+            "page_number": 1,
+            "bounding_box": [
+              [
+                88.0,
+                273.0
+              ],
+              [
+                889.0,
+                273.0
+              ],
+              [
+                889.0,
+                339.0
+              ],
+              [
+                88.0,
+                339.0
+              ]
+            ],
+            "confidence": 0.78646,
+            "extraction_method": "easyocr",
+            "validation_status": "uncertain"
+          }
+        ],
+        "content_hash": "1d6cb5460880ab673419791d3925a3e3f3cd1844139f971c570f0b78afce0459",
+        "extraction_method": "easyocr",
+        "currency": null,
+        "model_version": "EasyOCR 1.7.2 / fr,en",
+        "ocr_snippets": [
+          {
+            "text": "Claim ID: SMOKE-01",
+            "page_number": 1,
+            "bounding_box": [
+              [
+                83.0,
+                73.0
+              ],
+              [
+                637.0,
+                73.0
+              ],
+              [
+                637.0,
+                135.0
+              ],
+              [
+                83.0,
+                135.0
+              ]
+            ],
+            "confidence": 0.82166
+          },
+          {
+            "text": "Date du devis: 2026-11-18",
+            "page_number": 1,
+            "bounding_box": [
+              [
+                87.0,
+                173.0
+              ],
+              [
+                809.0,
+                173.0
+              ],
+              [
+                809.0,
+                235.0
+              ],
+              [
+                87.0,
+                235.0
+              ]
+            ],
+            "confidence": 0.70261
+          },
+          {
+            "text": "Montant total TTC: 1850 EUR",
+            "page_number": 1,
+            "bounding_box": [
+              [
+                88.0,
+                273.0
+              ],
+              [
+                889.0,
+                273.0
+              ],
+              [
+                889.0,
+                339.0
+              ],
+              [
+                88.0,
+                339.0
+              ]
+            ],
+            "confidence": 0.78646
+          }
+        ],
+        "validation_status": "uncertain",
+        "limitations": [
+          "OCR candidates require field verification"
+        ],
+        "relevance_status": "uncertain",
+        "confidence_type": "parser_not_calibrated",
+        "relevance_reasons": [
+          "no_unambiguous_incident_link"
+        ],
+        "owner_claim_id": "SMOKE-01"
+      }
+    }
+  ],
+  "decision": {
+    "claim_id": "SMOKE-01",
+    "decision": "undetermined",
+    "route": "human_review",
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "fraud_assessment": "insufficient",
+    "eligible_amount_eur": null,
+    "compensation": null,
+    "citations": [
+      "ev-form-incident",
+      "ev-form-policy",
+      "ev-contract-c-03",
+      "C-03"
+    ],
+    "confidence": 0.0,
+    "errors": [],
+    "needs_human_review": true,
+    "coverage": "undetermined",
+    "completeness": {
+      "status": "incomplete",
+      "missing": [
+        "linked_validated_quote",
+        "damage_evidence"
+      ]
+    },
+    "explanation": "Preuves manquantes, non reliées ou non vérifiées : compléter le dossier."
+  }
+}

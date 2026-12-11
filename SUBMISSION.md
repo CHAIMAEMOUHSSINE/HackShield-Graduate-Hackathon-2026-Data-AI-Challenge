@@ -2,16 +2,16 @@
 
 ## A remettre
 
-- [ ] depot lisible avec instructions d'installation ;
-- [ ] prototype executable sur au moins un dossier complet ;
-- [ ] schema ou contrat de l'EvidenceStore ;
-- [ ] au moins une decision avec citations verifiables ;
-- [ ] score de fraude et explication des signaux ;
-- [ ] cas d'erreur ou de revue humaine ;
-- [ ] evaluation avec protocole et chiffres ;
-- [ ] limites, cout, latence et risques ;
-- [ ] presentation de 5 a 8 minutes ;
-- [ ] aucune donnee personnelle ni secret dans le depot.
+- [x] Dépôt lisible : [installation Windows](SOLUTION.md) et démarrage sans clés ni dépendances tierces.
+- [x] Prototype exécutable : `py -3.12 run.py --claim-dir data/sample-claim`, ou `py -3.12 ui.py`.
+- [x] [Schéma officiel de l’EvidenceStore](contracts/evidence-store.schema.json), conservé intact.
+- [x] [Décision vérifiée](results/verified/example-decision.json) et [preuves associées](results/verified/stores/CLM-SYN-001.json).
+- [x] Score et signaux : fiche « Cohérence & risque » et [règles, seuil et montant](SOLUTION.md#architecture-and-boundary).
+- [x] Revue humaine : [preuve manquante](results/verified/stores/CLM-SYN-002.json) ; [revue fraude](results/verified/stores/CLM-SYN-003.json).
+- [x] Évaluation : [protocole](EVALUATION_PROTOCOL.md), [chiffres et matrices](results/submission/evaluation.json), [sorties des modèles](results/verified/tri-modal-smoke.json).
+- [x] [Limites, coûts, latence et risques](DELIVERY_REPORT.md), [règles de sécurité](SECURITY.md).
+- [x] Présentation de **six minutes** : [diapositives](jury.html), disponibles sur `http://127.0.0.1:8000/jury`, et [déroulé de démonstration](JURY_DEMO.md).
+- [x] Aucun secret ni pièce privée ajouté à ce rendu. [Contrôle de publication](verify_publication.py) et [provenance des médias](MEDIA_PROVENANCE.md).
 
 ## Format de demonstration
 

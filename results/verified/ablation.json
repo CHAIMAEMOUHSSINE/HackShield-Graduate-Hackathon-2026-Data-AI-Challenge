@@ -1,0 +1,413 @@
+{
+  "bounded/relevance-True": {
+    "exact_pairs": 11,
+    "improper_automatic_payments": 0,
+    "review_count": 9,
+    "rows": [
+      {
+        "case": "CLM-SYN-001",
+        "expected": [
+          "covered",
+          "automatic"
+        ],
+        "route": "automatic",
+        "decision": "covered",
+        "score": 0.0,
+        "signals": []
+      },
+      {
+        "case": "CLM-SYN-002",
+        "expected": [
+          "undetermined",
+          "human_review"
+        ],
+        "route": "human_review",
+        "decision": "undetermined",
+        "score": 0.0,
+        "signals": []
+      },
+      {
+        "case": "CLM-SYN-003",
+        "expected": [
+          "undetermined",
+          "fraud_review"
+        ],
+        "route": "fraud_review",
+        "decision": "undetermined",
+        "score": 0.7,
+        "signals": [
+          "estimate_predates_incident",
+          "amount_mismatch"
+        ]
+      },
+      {
+        "case": "CLM-SYN-004",
+        "expected": [
+          "not_covered",
+          "automatic"
+        ],
+        "route": "automatic",
+        "decision": "not_covered",
+        "score": 0.0,
+        "signals": []
+      },
+      {
+        "case": "piece absente",
+        "expected": [
+          "undetermined",
+          "human_review"
+        ],
+        "route": "human_review",
+        "decision": "undetermined",
+        "score": 0.0,
+        "signals": []
+      },
+      {
+        "case": "sans photo",
+        "expected": [
+          "undetermined",
+          "human_review"
+        ],
+        "route": "human_review",
+        "decision": "undetermined",
+        "score": 0.0,
+        "signals": []
+      },
+      {
+        "case": "date invalide",
+        "expected": [
+          "undetermined",
+          "human_review"
+        ],
+        "route": "human_review",
+        "decision": "undetermined",
+        "score": 0.0,
+        "signals": []
+      },
+      {
+        "case": "police inconnue",
+        "expected": [
+          "undetermined",
+          "human_review"
+        ],
+        "route": "human_review",
+        "decision": "undetermined",
+        "score": 0.0,
+        "signals": []
+      },
+      {
+        "case": "montant x5",
+        "expected": [
+          "undetermined",
+          "human_review"
+        ],
+        "route": "human_review",
+        "decision": "undetermined",
+        "score": 0.4,
+        "signals": [
+          "amount_mismatch"
+        ]
+      },
+      {
+        "case": "devis anterieur + montant",
+        "expected": [
+          "undetermined",
+          "fraud_review"
+        ],
+        "route": "fraud_review",
+        "decision": "undetermined",
+        "score": 0.7,
+        "signals": [
+          "estimate_predates_incident",
+          "amount_mismatch"
+        ]
+      },
+      {
+        "case": "type non supporte",
+        "expected": [
+          "undetermined",
+          "human_review"
+        ],
+        "route": "human_review",
+        "decision": "undetermined",
+        "score": 0.0,
+        "signals": []
+      }
+    ]
+  },
+  "additive/relevance-True": {
+    "exact_pairs": 11,
+    "improper_automatic_payments": 0,
+    "review_count": 9,
+    "rows": [
+      {
+        "case": "CLM-SYN-001",
+        "expected": [
+          "covered",
+          "automatic"
+        ],
+        "route": "automatic",
+        "decision": "covered",
+        "score": 0.0,
+        "signals": []
+      },
+      {
+        "case": "CLM-SYN-002",
+        "expected": [
+          "undetermined",
+          "human_review"
+        ],
+        "route": "human_review",
+        "decision": "undetermined",
+        "score": 0.0,
+        "signals": []
+      },
+      {
+        "case": "CLM-SYN-003",
+        "expected": [
+          "undetermined",
+          "fraud_review"
+        ],
+        "route": "fraud_review",
+        "decision": "undetermined",
+        "score": 0.9,
+        "signals": [
+          "estimate_predates_incident",
+          "amount_mismatch"
+        ]
+      },
+      {
+        "case": "CLM-SYN-004",
+        "expected": [
+          "not_covered",
+          "automatic"
+        ],
+        "route": "automatic",
+        "decision": "not_covered",
+        "score": 0.0,
+        "signals": []
+      },
+      {
+        "case": "piece absente",
+        "expected": [
+          "undetermined",
+          "human_review"
+        ],
+        "route": "human_review",
+        "decision": "undetermined",
+        "score": 0.0,
+        "signals": []
+      },
+      {
+        "case": "sans photo",
+        "expected": [
+          "undetermined",
+          "human_review"
+        ],
+        "route": "human_review",
+        "decision": "undetermined",
+        "score": 0.0,
+        "signals": []
+      },
+      {
+        "case": "date invalide",
+        "expected": [
+          "undetermined",
+          "human_review"
+        ],
+        "route": "human_review",
+        "decision": "undetermined",
+        "score": 0.0,
+        "signals": []
+      },
+      {
+        "case": "police inconnue",
+        "expected": [
+          "undetermined",
+          "human_review"
+        ],
+        "route": "human_review",
+        "decision": "undetermined",
+        "score": 0.0,
+        "signals": []
+      },
+      {
+        "case": "montant x5",
+        "expected": [
+          "undetermined",
+          "human_review"
+        ],
+        "route": "human_review",
+        "decision": "undetermined",
+        "score": 0.4,
+        "signals": [
+          "amount_mismatch"
+        ]
+      },
+      {
+        "case": "devis anterieur + montant",
+        "expected": [
+          "undetermined",
+          "fraud_review"
+        ],
+        "route": "fraud_review",
+        "decision": "undetermined",
+        "score": 0.9,
+        "signals": [
+          "estimate_predates_incident",
+          "amount_mismatch"
+        ]
+      },
+      {
+        "case": "type non supporte",
+        "expected": [
+          "undetermined",
+          "human_review"
+        ],
+        "route": "human_review",
+        "decision": "undetermined",
+        "score": 0.0,
+        "signals": []
+      }
+    ]
+  },
+  "bounded/relevance-False": {
+    "exact_pairs": 11,
+    "improper_automatic_payments": 0,
+    "review_count": 9,
+    "rows": [
+      {
+        "case": "CLM-SYN-001",
+        "expected": [
+          "covered",
+          "automatic"
+        ],
+        "route": "automatic",
+        "decision": "covered",
+        "score": 0.0,
+        "signals": []
+      },
+      {
+        "case": "CLM-SYN-002",
+        "expected": [
+          "undetermined",
+          "human_review"
+        ],
+        "route": "human_review",
+        "decision": "undetermined",
+        "score": 0.0,
+        "signals": []
+      },
+      {
+        "case": "CLM-SYN-003",
+        "expected": [
+          "undetermined",
+          "fraud_review"
+        ],
+        "route": "fraud_review",
+        "decision": "undetermined",
+        "score": 0.7,
+        "signals": [
+          "estimate_predates_incident",
+          "amount_mismatch"
+        ]
+      },
+      {
+        "case": "CLM-SYN-004",
+        "expected": [
+          "not_covered",
+          "automatic"
+        ],
+        "route": "automatic",
+        "decision": "not_covered",
+        "score": 0.7,
+        "signals": [
+          "estimate_predates_incident",
+          "amount_mismatch"
+        ]
+      },
+      {
+        "case": "piece absente",
+        "expected": [
+          "undetermined",
+          "human_review"
+        ],
+        "route": "human_review",
+        "decision": "undetermined",
+        "score": 0.0,
+        "signals": []
+      },
+      {
+        "case": "sans photo",
+        "expected": [
+          "undetermined",
+          "human_review"
+        ],
+        "route": "human_review",
+        "decision": "undetermined",
+        "score": 0.0,
+        "signals": []
+      },
+      {
+        "case": "date invalide",
+        "expected": [
+          "undetermined",
+          "human_review"
+        ],
+        "route": "human_review",
+        "decision": "undetermined",
+        "score": 0.0,
+        "signals": []
+      },
+      {
+        "case": "police inconnue",
+        "expected": [
+          "undetermined",
+          "human_review"
+        ],
+        "route": "human_review",
+        "decision": "undetermined",
+        "score": 0.0,
+        "signals": []
+      },
+      {
+        "case": "montant x5",
+        "expected": [
+          "undetermined",
+          "human_review"
+        ],
+        "route": "human_review",
+        "decision": "undetermined",
+        "score": 0.4,
+        "signals": [
+          "amount_mismatch"
+        ]
+      },
+      {
+        "case": "devis anterieur + montant",
+        "expected": [
+          "undetermined",
+          "fraud_review"
+        ],
+        "route": "fraud_review",
+        "decision": "undetermined",
+        "score": 0.7,
+        "signals": [
+          "estimate_predates_incident",
+          "amount_mismatch"
+        ]
+      },
+      {
+        "case": "type non supporte",
+        "expected": [
+          "undetermined",
+          "human_review"
+        ],
+        "route": "human_review",
+        "decision": "undetermined",
+        "score": 0.0,
+        "signals": []
+      }
+    ]
+  }
+}

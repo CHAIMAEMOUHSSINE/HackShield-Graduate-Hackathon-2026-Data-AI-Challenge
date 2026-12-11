@@ -1,0 +1,436 @@
+{
+  "wall_ms": 22405.5,
+  "stages": {
+    "form": {
+      "status": "completed",
+      "ms": 0.35
+    },
+    "policy": {
+      "status": "completed",
+      "ms": 1.62
+    },
+    "documents": {
+      "status": "uncertain",
+      "ms": 22400.05
+    },
+    "images": {
+      "status": "completed",
+      "ms": 15262.68
+    },
+    "audio": {
+      "status": "uncertain",
+      "ms": 5482.66
+    },
+    "evidence": {
+      "status": "completed",
+      "ms": 0.26
+    },
+    "consistency": {
+      "status": "completed",
+      "ms": 0.04
+    },
+    "arbiter": {
+      "status": "completed",
+      "ms": 0.47
+    },
+    "validation": {
+      "status": "completed",
+      "ms": 0.43
+    }
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-pdf-estimate-1",
+      "source_type": "pdf",
+      "source_ref": "quote.png",
+      "claim": "Devis : date ou montant TTC EUR non vérifié.",
+      "confidence": 0.0,
+      "attributes": {
+        "amount_eur": null,
+        "date": null,
+        "incident_date": null,
+        "claim_id": null,
+        "vehicle_id": null,
+        "policy_id": null,
+        "zone": null,
+        "reference": null,
+        "fields": [
+          {
+            "field_name": "claim_id",
+            "original_value": "SMOKE-01",
+            "normalized_value": "SMOKE-01",
+            "source_text": "Claim ID: SMOKE-01",
+            "page_number": 1,
+            "bounding_box": [
+              [
+                51.0,
+                45.0
+              ],
+              [
+                407.0,
+                45.0
+              ],
+              [
+                407.0,
+                87.0
+              ],
+              [
+                51.0,
+                87.0
+              ]
+            ],
+            "confidence": 0.98535,
+            "extraction_method": "easyocr",
+            "validation_status": "uncertain"
+          },
+          {
+            "field_name": "date",
+            "original_value": "2026-11-18",
+            "normalized_value": "2026-11-18",
+            "source_text": "Date du devis: 2026-11-18",
+            "page_number": 1,
+            "bounding_box": [
+              [
+                55.0,
+                109.0
+              ],
+              [
+                516.0,
+                109.0
+              ],
+              [
+                516.0,
+                153.0
+              ],
+              [
+                55.0,
+                153.0
+              ]
+            ],
+            "confidence": 0.79529,
+            "extraction_method": "easyocr",
+            "validation_status": "uncertain"
+          },
+          {
+            "field_name": "amount",
+            "original_value": "1850 EUR",
+            "normalized_value": "1850.00",
+            "source_text": "Montant total TTC: 1850 EUR",
+            "page_number": 1,
+            "bounding_box": [
+              [
+                55.0,
+                172.0
+              ],
+              [
+                569.0,
+                172.0
+              ],
+              [
+                569.0,
+                217.0
+              ],
+              [
+                55.0,
+                217.0
+              ]
+            ],
+            "confidence": 0.96094,
+            "extraction_method": "easyocr",
+            "validation_status": "uncertain"
+          }
+        ],
+        "content_hash": "17cd53f57ff676145632b9ad422a8300505d702e2f88c0a7a087e43c6c9c26bc",
+        "extraction_method": "easyocr",
+        "currency": null,
+        "model_version": "EasyOCR 1.7.2 / fr,en",
+        "ocr_snippets": [
+          {
+            "text": "Claim ID: SMOKE-01",
+            "page_number": 1,
+            "bounding_box": [
+              [
+                51.0,
+                45.0
+              ],
+              [
+                407.0,
+                45.0
+              ],
+              [
+                407.0,
+                87.0
+              ],
+              [
+                51.0,
+                87.0
+              ]
+            ],
+            "confidence": 0.98535
+          },
+          {
+            "text": "Date du devis: 2026-11-18",
+            "page_number": 1,
+            "bounding_box": [
+              [
+                55.0,
+                109.0
+              ],
+              [
+                516.0,
+                109.0
+              ],
+              [
+                516.0,
+                153.0
+              ],
+              [
+                55.0,
+                153.0
+              ]
+            ],
+            "confidence": 0.79529
+          },
+          {
+            "text": "Montant total TTC: 1850 EUR",
+            "page_number": 1,
+            "bounding_box": [
+              [
+                55.0,
+                172.0
+              ],
+              [
+                569.0,
+                172.0
+              ],
+              [
+                569.0,
+                217.0
+              ],
+              [
+                55.0,
+                217.0
+              ]
+            ],
+            "confidence": 0.96094
+          }
+        ],
+        "validation_status": "uncertain",
+        "limitations": [
+          "OCR candidates require field verification"
+        ],
+        "relevance_status": "uncertain",
+        "confidence_type": "parser_not_calibrated",
+        "relevance_reasons": [
+          "no_unambiguous_incident_link"
+        ],
+        "owner_claim_id": "SMOKE-01"
+      }
+    },
+    {
+      "evidence_id": "ev-image-2",
+      "source_type": "image",
+      "source_ref": "photo.jpg",
+      "claim": "Observations visuelles locales (voir limites et détections).",
+      "confidence": 0.0,
+      "attributes": {
+        "width": 810,
+        "height": 1080,
+        "dhash": "616eb686927ce401",
+        "focus_variance": 3619.17,
+        "metadata": {
+          "format": "JPEG",
+          "exif_present": false
+        },
+        "detections": [
+          {
+            "label": "bus",
+            "bounding_box": [
+              22.87,
+              231.28,
+              805.0,
+              756.84
+            ],
+            "confidence": 0.87345,
+            "confidence_type": "detector_score"
+          }
+        ],
+        "extraction_method": "yolov8_coco",
+        "limitations": [
+          "COCO: vehicle objects only, not damage.",
+          "No detection is not proof of no damage; no causality or cost inferred.",
+          "Image relevance and quality require human verification."
+        ],
+        "model_version": "ultralytics 8.3.0 / f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+        "content_hash": "c02019c4979c191eb739ddd944445ef408dad5679acab6fd520ef9d434bfbc63",
+        "validation_status": "observed",
+        "relevance_status": "uncertain",
+        "confidence_type": "no_summary_confidence",
+        "supports_damage": false,
+        "owner_claim_id": "SMOKE-01"
+      }
+    },
+    {
+      "evidence_id": "ev-audio-3",
+      "source_type": "audio",
+      "source_ref": "speech.wav",
+      "claim": "Transcription locale à vérifier.",
+      "confidence": 0.0,
+      "attributes": {
+        "extraction_method": "faster_whisper",
+        "model_version": "faster-whisper 1.2.1 / dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1",
+        "language": "en",
+        "language_score": 0.9815719127655029,
+        "audio_seconds": 6.957,
+        "segments": [
+          {
+            "start_timestamp": 0.0,
+            "end_timestamp": 3.0,
+            "text": "The incident happened while parking.",
+            "avg_logprob": -0.23372,
+            "no_speech_prob": 0.00826,
+            "uncertain": false,
+            "entities": []
+          },
+          {
+            "start_timestamp": 3.0,
+            "end_timestamp": 7.0,
+            "text": "I reported damage to the left side of the vehicle.",
+            "avg_logprob": -0.23372,
+            "no_speech_prob": 0.00826,
+            "uncertain": false,
+            "entities": []
+          }
+        ],
+        "waveform": [
+          0.001,
+          0.004,
+          0.003,
+          0.599,
+          0.657,
+          0.855,
+          0.216,
+          0.46,
+          0.403,
+          0.474,
+          0.149,
+          0.4,
+          0.643,
+          0.088,
+          0.553,
+          0.353,
+          0.65,
+          0.668,
+          0.643,
+          0.514,
+          0.409,
+          0.637,
+          0.529,
+          0.078,
+          0.435,
+          0.301,
+          0.062,
+          0.005,
+          0.002,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.004,
+          0.721,
+          0.617,
+          0.708,
+          0.11,
+          0.777,
+          0.496,
+          0.217,
+          0.526,
+          0.026,
+          0.646,
+          0.581,
+          0.506,
+          0.391,
+          0.13,
+          0.255,
+          0.48,
+          0.571,
+          0.54,
+          0.467,
+          0.045,
+          0.102,
+          0.096,
+          0.731,
+          0.593,
+          0.486,
+          0.443,
+          0.386,
+          0.539,
+          0.504,
+          0.51,
+          0.278,
+          0.362,
+          0.459,
+          0.254,
+          0.01,
+          0.003,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "inference_ms": 1693.6,
+        "limitations": [
+          "Transcript and entities require verification; log probabilities are not calibrated.",
+          "Darija and code-switching accuracy not evaluated; speech is not a fraud indicator."
+        ],
+        "content_hash": "2eadf4e4a5c3654765c5cb0f6bd04b6eb7007f3e55eb35e05a0092f1343cf569",
+        "validation_status": "uncertain",
+        "relevance_status": "uncertain",
+        "confidence_type": "segment_log_probability_not_calibrated",
+        "owner_claim_id": "SMOKE-01"
+      }
+    }
+  ],
+  "decision": {
+    "claim_id": "SMOKE-01",
+    "decision": "undetermined",
+    "route": "human_review",
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "fraud_assessment": "insufficient",
+    "eligible_amount_eur": null,
+    "compensation": null,
+    "citations": [
+      "ev-form-incident",
+      "ev-form-policy",
+      "ev-contract-c-03",
+      "C-03"
+    ],
+    "confidence": 0.0,
+    "errors": [],
+    "needs_human_review": true,
+    "coverage": "undetermined",
+    "completeness": {
+      "status": "incomplete",
+      "missing": [
+        "linked_validated_quote",
+        "damage_evidence"
+      ]
+    },
+    "explanation": "Preuves manquantes, non reliées ou non vérifiées : compléter le dossier."
+  },
+  "speech_smoke": {
+    "reference_words": 15,
+    "hypothesis_words": 15,
+    "word_edits": 0,
+    "wer": 0.0,
+    "scope": "one synthetic sample, case/punctuation normalized"
+  }
+}

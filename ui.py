@@ -13,6 +13,7 @@ from pathlib import Path
 from threading import BoundedSemaphore, Lock
 from urllib.parse import urlsplit
 
+import demo_archive
 from run import scenarios
 from vericlaim import intake
 from vericlaim.pipeline import ASSETS, STAGES, letter, run
@@ -20,7 +21,8 @@ from vericlaim.pipeline import ASSETS, STAGES, letter, run
 ROOT = Path(__file__).resolve().parent
 CASES = {name: claim for _, name, claim, _ in scenarios()}
 PAGES = {"/": ("ui_page.html", "text/html"), "/app.js": ("ui_app.js", "text/javascript"),
-         "/app.css": ("ui_app.css", "text/css")}
+         "/app.css": ("ui_app.css", "text/css"), "/jury": ("jury.html", "text/html"),
+         "/jury.css": ("jury.css", "text/css")}
 SVG = {"/fixtures/" + p.name: p for p in ASSETS if p.suffix == ".svg"}
 MAX_REQUEST = 14 * 1024 * 1024
 MAX_UPLOAD = 10 * 1024 * 1024
@@ -136,7 +138,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; "
-                         "img-src 'self' blob:; media-src blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'")
+                         "img-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'")
         self.end_headers()
         try:
             self.wfile.write(data)
@@ -155,6 +157,13 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply((ROOT / name).read_bytes(), kind=kind)
         if path in SVG:
             return self.reply(SVG[path].read_bytes(), kind="image/svg+xml")
+        if path.startswith("/demo-media/"):
+            parts = path.split("/")
+            asset = demo_archive.media(*parts[2:]) if len(parts) == 4 else None
+            if asset:
+                data, kind = asset
+                return self.reply(data, kind=kind)
+            return self.reply({"error": "Pièce de démonstration indisponible."}, 404)
         if path == "/cases":
             return self.reply(list(CASES))
         if path == "/session":
@@ -164,13 +173,17 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(latest.read_bytes()) if latest.is_file() else self.reply({"unavailable": True})
         if path == "/jobs":
             with LOCK:
-                rows = [{**{k: v[k] for k in ("id", "state", "at", "label")},
-                         "d": ({k: v["result"]["d"][k] for k in
-                                ("claim_id", "route", "decision", "fraud_risk", "fraud_score", "fraud_assessment", "completeness",
-                                 "eligible_amount_eur")
-                                } if "result" in v else None),
-                         "alerts": (len(v["result"]["d"]["errors"]) if "result" in v else None),
-                         "ms": v.get("result", {}).get("ms")} for v in reversed(list(JOBS.values()))]
+                active = list(reversed(JOBS.values()))
+            saved = list(demo_archive.jobs())
+            rows = []
+            for v in saved + active:
+                d = v.get("result", {}).get("d")
+                rows.append({**{k: v[k] for k in ("id", "state", "at", "label")},
+                             "archived": v.get("archived", False),
+                             "d": ({k: d[k] for k in ("claim_id", "route", "decision", "fraud_risk", "fraud_score",
+                                                     "fraud_assessment", "completeness", "eligible_amount_eur")} if d else None),
+                             "alerts": len(d["errors"]) if d else None,
+                             "ms": v.get("result", {}).get("ms")})
             return self.reply(rows)
         if path.startswith("/jobs/"):
             with LOCK:
@@ -179,6 +192,8 @@ class Handler(BaseHTTPRequestHandler):
                     output = {**job, "stages": dict(job["stages"]), "reviews": list(job["reviews"])}
                 else:
                     output = None
+            if output is None:
+                output = demo_archive.load_job(path.removeprefix("/jobs/"))
             if output is not None:
                 return self.reply(output)
         return self.reply({"error": "Ressource indisponible."}, 404)

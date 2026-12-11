@@ -1,0 +1,23 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.05,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 1550,
+  "citations": [
+    "ev-form-incident",
+    "ev-form-policy",
+    "ev-pdf-estimate",
+    "ev-image-1",
+    "ev-contract-c-01",
+    "ev-contract-c-05",
+    "C-01",
+    "C-05"
+  ],
+  "confidence": 0.8,
+  "errors": [],
+  "explanation": "Collision couverte. Montant eligible apres franchise : 1550 EUR.",
+  "needs_human_review": false
+}

@@ -1,0 +1,40 @@
+name: VeriClaim submission checks
+
+on:
+  push:
+    branches: [SQUAD_JWT]
+  pull_request:
+    branches: [SQUAD_JWT]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run core tests without dependencies
+        run: python -S -m unittest discover -s tests -v
+      - name: Verify official cases and development scenarios
+        run: python -S verify_submission.py --out artifacts/submission.json
+      - name: Validate standalone example
+        run: python -S run.py --claim-dir data/sample-claim --out artifacts/example.json
+      - name: Check tracked files
+        run: python -S verify_publication.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: submission-${{ matrix.os }}
+          path: artifacts/

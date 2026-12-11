@@ -1,0 +1,567 @@
+{
+  "environment": {
+    "python": "3.12.0",
+    "os": "Windows-11-10.0.26300-SP0",
+    "engine": "local synthetic rules only; no model inference"
+  },
+  "scope": "Official visible regression plus authored perturbations; not an independent holdout",
+  "groups": {
+    "officiel": {
+      "passed": 4,
+      "count": 4,
+      "coverage_accuracy": 1.0,
+      "routing": {
+        "count": 4,
+        "accuracy": 1.0,
+        "review_rate": 0.5,
+        "expected_rows_predicted_columns": {
+          "automatic": {
+            "automatic": 2,
+            "human_review": 0,
+            "fraud_review": 0
+          },
+          "human_review": {
+            "automatic": 0,
+            "human_review": 1,
+            "fraud_review": 0
+          },
+          "fraud_review": {
+            "automatic": 0,
+            "human_review": 0,
+            "fraud_review": 1
+          }
+        },
+        "classes": {
+          "automatic": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "human_review": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "fraud_review": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          }
+        }
+      },
+      "latency": {
+        "count": 4,
+        "mean_ms": 10.65,
+        "p95_ms_nearest_rank": 15.731
+      }
+    },
+    "perturbation": {
+      "passed": 7,
+      "count": 7,
+      "coverage_accuracy": 1.0,
+      "routing": {
+        "count": 7,
+        "accuracy": 1.0,
+        "review_rate": 1.0,
+        "expected_rows_predicted_columns": {
+          "automatic": {
+            "automatic": 0,
+            "human_review": 0,
+            "fraud_review": 0
+          },
+          "human_review": {
+            "automatic": 0,
+            "human_review": 6,
+            "fraud_review": 0
+          },
+          "fraud_review": {
+            "automatic": 0,
+            "human_review": 0,
+            "fraud_review": 1
+          }
+        },
+        "classes": {
+          "automatic": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "support": 0
+          },
+          "human_review": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "fraud_review": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          }
+        }
+      },
+      "latency": {
+        "count": 7,
+        "mean_ms": 9.484,
+        "p95_ms_nearest_rank": 12.109
+      }
+    }
+  },
+  "safety": {
+    "schema_failures": 0,
+    "decision_validation_failures": 0,
+    "missing_official_citations": 0,
+    "automatic_payment_recommendations": 1,
+    "incorrect_automatic_payment_recommendations": 0
+  },
+  "agent_statuses": {
+    "form": {
+      "completed": 10,
+      "failed": 1
+    },
+    "policy": {
+      "completed": 9,
+      "failed": 2
+    },
+    "documents": {
+      "completed": 9,
+      "failed": 1,
+      "skipped": 1
+    },
+    "images": {
+      "completed": 7,
+      "skipped": 4
+    },
+    "audio": {
+      "skipped": 11
+    },
+    "evidence": {
+      "completed": 11
+    },
+    "consistency": {
+      "completed": 11
+    },
+    "arbiter": {
+      "completed": 11
+    },
+    "validation": {
+      "completed": 11
+    }
+  },
+  "cases": [
+    {
+      "subset": "officiel",
+      "case": "CLM-SYN-001",
+      "expected_decision": "covered",
+      "actual_decision": "covered",
+      "expected_route": "automatic",
+      "actual_route": "automatic",
+      "correct_case": true,
+      "required_citations": [
+        "C-01",
+        "C-05"
+      ],
+      "missing_required_citations": [],
+      "citations": [
+        "ev-form-incident",
+        "ev-form-policy",
+        "ev-pdf-estimate-2",
+        "ev-image-1",
+        "ev-contract-c-01",
+        "C-01",
+        "ev-contract-c-05",
+        "C-05"
+      ],
+      "schema_errors": [],
+      "output_validation_errors": [],
+      "errors": [],
+      "score_0_to_1": 0.0,
+      "score_assessment": "assessed",
+      "amount_eur": 1550.0,
+      "latency_ms": 15.7313,
+      "agent_statuses": {
+        "form": "completed",
+        "policy": "completed",
+        "documents": "completed",
+        "images": "completed",
+        "audio": "skipped",
+        "evidence": "completed",
+        "consistency": "completed",
+        "arbiter": "completed",
+        "validation": "completed"
+      }
+    },
+    {
+      "subset": "officiel",
+      "case": "CLM-SYN-002",
+      "expected_decision": "undetermined",
+      "actual_decision": "undetermined",
+      "expected_route": "human_review",
+      "actual_route": "human_review",
+      "correct_case": true,
+      "required_citations": [
+        "C-03"
+      ],
+      "missing_required_citations": [],
+      "citations": [
+        "ev-form-incident",
+        "ev-form-policy",
+        "ev-contract-c-03",
+        "C-03"
+      ],
+      "schema_errors": [],
+      "output_validation_errors": [],
+      "errors": [],
+      "score_0_to_1": null,
+      "score_assessment": "insufficient",
+      "amount_eur": null,
+      "latency_ms": 8.2065,
+      "agent_statuses": {
+        "form": "completed",
+        "policy": "completed",
+        "documents": "skipped",
+        "images": "completed",
+        "audio": "skipped",
+        "evidence": "completed",
+        "consistency": "completed",
+        "arbiter": "completed",
+        "validation": "completed"
+      }
+    },
+    {
+      "subset": "officiel",
+      "case": "CLM-SYN-003",
+      "expected_decision": "undetermined",
+      "actual_decision": "undetermined",
+      "expected_route": "fraud_review",
+      "actual_route": "fraud_review",
+      "correct_case": true,
+      "required_citations": [
+        "C-01",
+        "C-04"
+      ],
+      "missing_required_citations": [],
+      "citations": [
+        "ev-form-incident",
+        "ev-form-policy",
+        "ev-pdf-estimate-2",
+        "ev-image-1",
+        "ev-contract-c-01",
+        "C-01",
+        "ev-contract-c-04",
+        "C-04"
+      ],
+      "schema_errors": [],
+      "output_validation_errors": [],
+      "errors": [],
+      "score_0_to_1": 0.7,
+      "score_assessment": "assessed",
+      "amount_eur": null,
+      "latency_ms": 10.2019,
+      "agent_statuses": {
+        "form": "completed",
+        "policy": "completed",
+        "documents": "completed",
+        "images": "completed",
+        "audio": "skipped",
+        "evidence": "completed",
+        "consistency": "completed",
+        "arbiter": "completed",
+        "validation": "completed"
+      }
+    },
+    {
+      "subset": "officiel",
+      "case": "CLM-SYN-004",
+      "expected_decision": "not_covered",
+      "actual_decision": "not_covered",
+      "expected_route": "automatic",
+      "actual_route": "automatic",
+      "correct_case": true,
+      "required_citations": [
+        "C-02"
+      ],
+      "missing_required_citations": [],
+      "citations": [
+        "ev-form-incident",
+        "ev-form-policy",
+        "ev-contract-c-02",
+        "C-02"
+      ],
+      "schema_errors": [],
+      "output_validation_errors": [],
+      "errors": [],
+      "score_0_to_1": null,
+      "score_assessment": "not_applicable",
+      "amount_eur": null,
+      "latency_ms": 8.4611,
+      "agent_statuses": {
+        "form": "completed",
+        "policy": "completed",
+        "documents": "completed",
+        "images": "skipped",
+        "audio": "skipped",
+        "evidence": "completed",
+        "consistency": "completed",
+        "arbiter": "completed",
+        "validation": "completed"
+      }
+    },
+    {
+      "subset": "perturbation",
+      "case": "piece absente",
+      "expected_decision": "undetermined",
+      "actual_decision": "undetermined",
+      "expected_route": "human_review",
+      "actual_route": "human_review",
+      "correct_case": true,
+      "required_citations": [],
+      "missing_required_citations": [],
+      "citations": [
+        "ev-form-incident",
+        "ev-form-policy",
+        "ev-pdf-estimate-2",
+        "ev-contract-c-03",
+        "C-03"
+      ],
+      "schema_errors": [],
+      "output_validation_errors": [],
+      "errors": [
+        "invalid_input: attachment 1"
+      ],
+      "score_0_to_1": null,
+      "score_assessment": "insufficient",
+      "amount_eur": null,
+      "latency_ms": 10.275,
+      "agent_statuses": {
+        "form": "completed",
+        "policy": "completed",
+        "documents": "completed",
+        "images": "skipped",
+        "audio": "skipped",
+        "evidence": "completed",
+        "consistency": "completed",
+        "arbiter": "completed",
+        "validation": "completed"
+      }
+    },
+    {
+      "subset": "perturbation",
+      "case": "sans photo",
+      "expected_decision": "undetermined",
+      "actual_decision": "undetermined",
+      "expected_route": "human_review",
+      "actual_route": "human_review",
+      "correct_case": true,
+      "required_citations": [],
+      "missing_required_citations": [],
+      "citations": [
+        "ev-form-incident",
+        "ev-form-policy",
+        "ev-pdf-estimate-1",
+        "ev-contract-c-03",
+        "C-03"
+      ],
+      "schema_errors": [],
+      "output_validation_errors": [],
+      "errors": [],
+      "score_0_to_1": null,
+      "score_assessment": "insufficient",
+      "amount_eur": null,
+      "latency_ms": 9.221,
+      "agent_statuses": {
+        "form": "completed",
+        "policy": "completed",
+        "documents": "completed",
+        "images": "skipped",
+        "audio": "skipped",
+        "evidence": "completed",
+        "consistency": "completed",
+        "arbiter": "completed",
+        "validation": "completed"
+      }
+    },
+    {
+      "subset": "perturbation",
+      "case": "date invalide",
+      "expected_decision": "undetermined",
+      "actual_decision": "undetermined",
+      "expected_route": "human_review",
+      "actual_route": "human_review",
+      "correct_case": true,
+      "required_citations": [],
+      "missing_required_citations": [],
+      "citations": [],
+      "schema_errors": [],
+      "output_validation_errors": [],
+      "errors": [
+        "invalid_input: form",
+        "invalid_input: policy"
+      ],
+      "score_0_to_1": null,
+      "score_assessment": "insufficient",
+      "amount_eur": null,
+      "latency_ms": 8.1032,
+      "agent_statuses": {
+        "form": "failed",
+        "policy": "failed",
+        "documents": "completed",
+        "images": "completed",
+        "audio": "skipped",
+        "evidence": "completed",
+        "consistency": "completed",
+        "arbiter": "completed",
+        "validation": "completed"
+      }
+    },
+    {
+      "subset": "perturbation",
+      "case": "police inconnue",
+      "expected_decision": "undetermined",
+      "actual_decision": "undetermined",
+      "expected_route": "human_review",
+      "actual_route": "human_review",
+      "correct_case": true,
+      "required_citations": [],
+      "missing_required_citations": [],
+      "citations": [],
+      "schema_errors": [],
+      "output_validation_errors": [],
+      "errors": [
+        "invalid_input: policy"
+      ],
+      "score_0_to_1": 0.0,
+      "score_assessment": "assessed",
+      "amount_eur": null,
+      "latency_ms": 7.7268,
+      "agent_statuses": {
+        "form": "completed",
+        "policy": "failed",
+        "documents": "completed",
+        "images": "completed",
+        "audio": "skipped",
+        "evidence": "completed",
+        "consistency": "completed",
+        "arbiter": "completed",
+        "validation": "completed"
+      }
+    },
+    {
+      "subset": "perturbation",
+      "case": "montant x5",
+      "expected_decision": "undetermined",
+      "actual_decision": "undetermined",
+      "expected_route": "human_review",
+      "actual_route": "human_review",
+      "correct_case": true,
+      "required_citations": [],
+      "missing_required_citations": [],
+      "citations": [
+        "ev-form-incident",
+        "ev-form-policy",
+        "ev-pdf-estimate-2",
+        "ev-image-1",
+        "ev-contract-c-01",
+        "C-01"
+      ],
+      "schema_errors": [],
+      "output_validation_errors": [],
+      "errors": [],
+      "score_0_to_1": 0.4,
+      "score_assessment": "assessed",
+      "amount_eur": null,
+      "latency_ms": 10.277,
+      "agent_statuses": {
+        "form": "completed",
+        "policy": "completed",
+        "documents": "completed",
+        "images": "completed",
+        "audio": "skipped",
+        "evidence": "completed",
+        "consistency": "completed",
+        "arbiter": "completed",
+        "validation": "completed"
+      }
+    },
+    {
+      "subset": "perturbation",
+      "case": "devis anterieur + montant",
+      "expected_decision": "undetermined",
+      "actual_decision": "undetermined",
+      "expected_route": "fraud_review",
+      "actual_route": "fraud_review",
+      "correct_case": true,
+      "required_citations": [],
+      "missing_required_citations": [],
+      "citations": [
+        "ev-form-incident",
+        "ev-form-policy",
+        "ev-pdf-estimate-2",
+        "ev-image-1",
+        "ev-contract-c-01",
+        "C-01",
+        "ev-contract-c-04",
+        "C-04"
+      ],
+      "schema_errors": [],
+      "output_validation_errors": [],
+      "errors": [],
+      "score_0_to_1": 0.7,
+      "score_assessment": "assessed",
+      "amount_eur": null,
+      "latency_ms": 12.1092,
+      "agent_statuses": {
+        "form": "completed",
+        "policy": "completed",
+        "documents": "completed",
+        "images": "completed",
+        "audio": "skipped",
+        "evidence": "completed",
+        "consistency": "completed",
+        "arbiter": "completed",
+        "validation": "completed"
+      }
+    },
+    {
+      "subset": "perturbation",
+      "case": "type non supporte",
+      "expected_decision": "undetermined",
+      "actual_decision": "undetermined",
+      "expected_route": "human_review",
+      "actual_route": "human_review",
+      "correct_case": true,
+      "required_citations": [],
+      "missing_required_citations": [],
+      "citations": [
+        "ev-form-incident",
+        "ev-form-policy",
+        "ev-contract-c-03",
+        "C-03"
+      ],
+      "schema_errors": [],
+      "output_validation_errors": [],
+      "errors": [
+        "extraction_failed: documents attachment 1"
+      ],
+      "score_0_to_1": null,
+      "score_assessment": "insufficient",
+      "amount_eur": null,
+      "latency_ms": 8.6751,
+      "agent_statuses": {
+        "form": "completed",
+        "policy": "completed",
+        "documents": "failed",
+        "images": "skipped",
+        "audio": "skipped",
+        "evidence": "completed",
+        "consistency": "completed",
+        "arbiter": "completed",
+        "validation": "completed"
+      }
+    }
+  ]
+}

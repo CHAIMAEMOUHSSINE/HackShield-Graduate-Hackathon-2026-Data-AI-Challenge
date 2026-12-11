@@ -1,0 +1,16 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "domain": "auto",
+  "evidences": [],
+  "errors": [
+    "invalid_input: ValueError month must be in 1..12"
+  ],
+  "fraud": {
+    "score": 0,
+    "signals": []
+  },
+  "consistency": {
+    "status": "ambiguous",
+    "issues": []
+  }
+}
