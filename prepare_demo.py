@@ -16,6 +16,19 @@ from vericlaim.pipeline import letter, run
 OFFICIAL = {name: claim for _, name, claim, _ in scenarios()}
 
 
+def core_scenarios():
+    yield 1, "Deux incohérences · revue fraude", OFFICIAL["CLM-SYN-003"]
+    yield 2, "Collision couverte · paiement calculé", OFFICIAL["CLM-SYN-001"]
+    yield 3, "Devis absent · revue humaine", OFFICIAL["CLM-SYN-002"]
+    yield 4, "Panne mécanique · exclusion", OFFICIAL["CLM-SYN-004"]
+    early = copy.deepcopy(OFFICIAL["CLM-SYN-001"])
+    early.update(claim_id="DEMO-DATE-05")
+    early["incident"]["date"] = "2026-11-20"
+    yield 5, "Devis antérieur · une règle de date", early
+    yield 6, "Montant déclaré trop élevé · une règle financière", {
+        **OFFICIAL["montant x5"], "claim_id": "DEMO-MONTANT-06"}
+
+
 def write_pdf(path, lines, scan=False):
     if scan:
         from PIL import Image, ImageDraw, ImageFont
@@ -77,25 +90,20 @@ def save(number, label, claim, base=None, media=()):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--photos", type=Path, required=True, help="Extracted archive (1) folder")
+    p.add_argument("--photos", type=Path, help="Extracted archive (1) folder; omit for six dependency-free scenarios")
     args = p.parse_args()
-    photos = [p for p in sorted((args.photos / "validation").rglob("*.jpg"))
-              if p.is_file() and 0 < p.stat().st_size <= 8 * 1024 * 1024]
-    if len(photos) < 4:
-        p.error("Il faut au moins quatre JPEG dans validation.")
-    # Spread samples across the validation folder; their contents are illustrative, not claim ground truth.
-    photos = [photos[len(photos) * k // 5] for k in range(1, 5)]
-
-    save(1, "Deux incohérences · revue fraude", OFFICIAL["CLM-SYN-003"])
-    save(2, "Collision couverte · paiement calculé", OFFICIAL["CLM-SYN-001"])
-    save(3, "Devis absent · revue humaine", OFFICIAL["CLM-SYN-002"])
-    save(4, "Panne mécanique · exclusion", OFFICIAL["CLM-SYN-004"])
-    early = copy.deepcopy(OFFICIAL["CLM-SYN-001"])
-    early.update(claim_id="DEMO-DATE-05")
-    early["incident"]["date"] = "2026-11-20"
-    save(5, "Devis antérieur · une règle de date", early)
-    save(6, "Montant déclaré trop élevé · une règle financière",
-         {**OFFICIAL["montant x5"], "claim_id": "DEMO-MONTANT-06"})
+    photos = []
+    if args.photos:
+        photos = [photo for photo in sorted((args.photos / "validation").rglob("*.jpg"))
+                  if photo.is_file() and 0 < photo.stat().st_size <= 8 * 1024 * 1024]
+        if len(photos) < 4:
+            p.error("Il faut au moins quatre JPEG dans validation.")
+        # Spread samples across the validation folder; they are not claim ground truth.
+        photos = [photos[len(photos) * k // 5] for k in range(1, 5)]
+    for number, label, claim in core_scenarios():
+        save(number, label, claim)
+    if not photos:
+        return
 
     specifications = [
         ("PDF natif, photo et audio · dossier à vérifier", "2026-11-18", 1850, 1850, False, False,
