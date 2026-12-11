@@ -1,0 +1,198 @@
+{
+  "schema_version": "2026.2",
+  "claim_id": "CLM-SYN-001",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-image-1",
+      "source_type": "image",
+      "source_ref": "damage-left-side.svg",
+      "claim": "Illustration synth\u00e9tique : marque graphique \u00ab moderate \u00bb.",
+      "confidence": 1.0,
+      "attributes": {
+        "severity": "moderate",
+        "zone": "cote gauche",
+        "confidence_type": "heuristic_not_calibrated",
+        "content_hash": "929b7e6954c199efb48750dcf1e7647bdae9b2548c187259484a5d45bfef484b",
+        "extraction_method": "synthetic_svg_geometry",
+        "validation_status": "observed",
+        "relevance_status": "relevant",
+        "supports_damage": true,
+        "limitations": [
+          "Synthetic red geometry; not a YOLO prediction or absence-of-damage assessment"
+        ],
+        "owner_claim_id": "CLM-SYN-001"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-2",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt",
+      "claim": "Devis : 2026-11-18, 1850.00 EUR TTC.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount_eur": "1850.00",
+        "date": "2026-11-18",
+        "incident_date": null,
+        "claim_id": null,
+        "vehicle_id": null,
+        "policy_id": null,
+        "zone": "aile avant gauche et portiere avant gauche",
+        "reference": "DEV-001",
+        "fields": [
+          {
+            "field_name": "reference",
+            "original_value": "DEV-001",
+            "normalized_value": "DEV-001",
+            "source_text": "Reference: DEV-001",
+            "page_number": null,
+            "bounding_box": null,
+            "confidence": null,
+            "extraction_method": "native_text",
+            "validation_status": "validated"
+          },
+          {
+            "field_name": "zone",
+            "original_value": "aile avant gauche et portiere avant gauche",
+            "normalized_value": "aile avant gauche et portiere avant gauche",
+            "source_text": "Zone: aile avant gauche et portiere avant gauche",
+            "page_number": null,
+            "bounding_box": null,
+            "confidence": null,
+            "extraction_method": "native_text",
+            "validation_status": "validated"
+          },
+          {
+            "field_name": "amount",
+            "original_value": "1850 EUR",
+            "normalized_value": "1850.00",
+            "source_text": "Montant total TTC: 1850 EUR",
+            "page_number": null,
+            "bounding_box": null,
+            "confidence": null,
+            "extraction_method": "native_text",
+            "validation_status": "validated"
+          },
+          {
+            "field_name": "date",
+            "original_value": "2026-11-18",
+            "normalized_value": "2026-11-18",
+            "source_text": "Date du devis: 2026-11-18",
+            "page_number": null,
+            "bounding_box": null,
+            "confidence": null,
+            "extraction_method": "native_text",
+            "validation_status": "validated"
+          }
+        ],
+        "content_hash": "92a028d4da969c13fe7f24b2880703983c80af3da35ef5ca4f0f78f84ccfa191",
+        "extraction_method": "native_text",
+        "currency": "EUR",
+        "model_version": null,
+        "ocr_snippets": [],
+        "validation_status": "validated",
+        "limitations": [],
+        "relevance_status": "uncertain",
+        "confidence_type": "parser_not_calibrated",
+        "relevance_reasons": [
+          "bundled_fixture_attachment"
+        ],
+        "owner_claim_id": "CLM-SYN-001"
+      }
+    }
+  ],
+  "errors": [
+    "invalid_input: form",
+    "invalid_input: policy"
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": [],
+    "assessment": "insufficient",
+    "method": "bounded",
+    "formula": "1 - product(1 - contribution)",
+    "threshold": 0.5
+  },
+  "consistency": {
+    "status": "ambiguous",
+    "issues": []
+  },
+  "integrity": {
+    "matches": [],
+    "image_count": 1,
+    "historical_search": "not_available"
+  },
+  "findings": [
+    {
+      "finding_id": "finding-1",
+      "rule_id": "quote_not_selected",
+      "description": "Devis conserv\u00e9 mais non utilis\u00e9 pour la d\u00e9cision.",
+      "compared_values": {
+        "relevance": "uncertain",
+        "validation": "validated"
+      },
+      "evidence_ids": [
+        "ev-pdf-estimate-2"
+      ],
+      "status": "uncertain",
+      "severity": "informative",
+      "reliability": "not_decision_grade",
+      "relevance": "not_established",
+      "affects_payment": false,
+      "affects_coverage": false,
+      "affects_fraud_score": false,
+      "weight": 0.0,
+      "signal_strength": 0,
+      "contribution": 0.0,
+      "recommended_action": "V\u00e9rifier les pi\u00e8ces et confirmer le lien avec le sinistre.",
+      "limitations": [
+        "An inconsistency is not proof of intent."
+      ]
+    }
+  ],
+  "completeness": {
+    "status": "incomplete",
+    "missing": [
+      "incident",
+      "linked_validated_quote"
+    ]
+  },
+  "stages": {
+    "form": {
+      "status": "failed",
+      "ms": 0.02
+    },
+    "policy": {
+      "status": "failed",
+      "ms": 0.0
+    },
+    "documents": {
+      "status": "completed",
+      "ms": 3.87
+    },
+    "images": {
+      "status": "completed",
+      "ms": 2.64
+    },
+    "audio": {
+      "status": "skipped",
+      "ms": null
+    },
+    "evidence": {
+      "status": "completed",
+      "ms": 0.07
+    },
+    "consistency": {
+      "status": "completed",
+      "ms": 0.02
+    },
+    "arbiter": {
+      "status": "completed",
+      "ms": 0.12
+    },
+    "validation": {
+      "status": "completed",
+      "ms": 0.14
+    }
+  }
+}
