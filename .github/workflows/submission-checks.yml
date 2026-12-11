@@ -2,9 +2,9 @@ name: VeriClaim submission checks
 
 on:
   push:
-    branches: [SQUAD_JWT]
+    branches: [BRANCH_JWT]
   pull_request:
-    branches: [SQUAD_JWT]
+    branches: [BRANCH_JWT]
   workflow_dispatch:
 
 permissions:
