@@ -1,0 +1,93 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident",
+      "source_type": "form",
+      "source_ref": "claim#/incident",
+      "claim": "Sinistre declare le 2026-11-17 : Lateral impact while parking.",
+      "confidence": 1.0,
+      "attributes": {
+        "date": "2026-11-17",
+        "type": "collision",
+        "description": "Lateral impact while parking.",
+        "amount_eur": 1850
+      }
+    },
+    {
+      "evidence_id": "ev-form-policy",
+      "source_type": "form",
+      "source_ref": "POL-SYN-AUTO-001",
+      "claim": "Police : garantie ['collision_damage', 'theft', 'glass'].",
+      "confidence": 1.0,
+      "attributes": {
+        "collision": true,
+        "deductible_eur": 300,
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt",
+      "claim": "Devis du 2026-11-18 : 1850 EUR TTC.",
+      "confidence": 0.95,
+      "attributes": {
+        "amount_eur": 1850.0,
+        "date": "2026-11-18",
+        "zone": "aile avant gauche et portiere avant gauche"
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-01",
+      "source_type": "contract",
+      "source_ref": "C-01",
+      "claim": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause": "C-01"
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-03",
+      "source_type": "contract",
+      "source_ref": "C-03",
+      "claim": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause": "C-03"
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-04",
+      "source_type": "contract",
+      "source_ref": "C-04",
+      "claim": "Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause": "C-04"
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-05",
+      "source_type": "contract",
+      "source_ref": "C-05",
+      "claim": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause": "C-05"
+      }
+    }
+  ],
+  "errors": [],
+  "fraud": {
+    "score": 0.05,
+    "signals": []
+  },
+  "consistency": {
+    "status": "consistent",
+    "issues": []
+  }
+}
