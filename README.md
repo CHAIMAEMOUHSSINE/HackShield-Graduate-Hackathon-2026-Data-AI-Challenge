@@ -1,5 +1,7 @@
 # VeriClaim Hackathon
 
+**SQUAD_JWT :** [Démarrage local, vérification et limites](SOLUTION.md) · [Rapport de livraison](DELIVERY_REPORT.md) · [Démonstration jury](JURY_DEMO.md). Le contenu du kit officiel ci-dessous reste inchangé.
+
 VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le systeme recoit un dossier de sinistre automobile et produit une decision traceable, un score de risque de fraude et un projet de lettre.
 
 Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre recommande, les contrats d'echange, un dossier de demonstration et la grille d'evaluation.
